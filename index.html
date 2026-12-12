@@ -1384,5 +1384,178 @@ renderSites();
 renderArtifacts();
 </script>
 
+<!-- IRAQ HERITAGE - NEW MUSEUM FEATURES -->
+<style>
+.extra-section{padding:55px 7%;border-top:1px solid #39372f}
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.extra-card{background:#1b1c19;border:1px solid #51452f;padding:22px;border-radius:8px}
+.extra-card h3{color:#e4cfaa}
+.extra-card p{color:#bbb;line-height:1.9}
+.extra-card button,.extra-btn{background:#c6a66b;color:#171713;border:0;padding:11px 17px;border-radius:5px;cursor:pointer;font:inherit}
+.extra-content{display:none;margin-top:15px;color:#eee;line-height:2}
+.extra-content.show{display:block}
+.extra-section select,.extra-section input{background:#222;color:white;border:1px solid #76613e;padding:12px;border-radius:5px;width:100%;margin:8px 0}
+.timeline-item{border-right:3px solid #c6a66b;padding:10px 20px;margin:15px 0;background:#1b1c19}
+.map-frame{width:100%;height:390px;border:1px solid #76613e;border-radius:8px}
+</style>
+
+<section class="extra-section" id="museumJourney">
+<h2 class="heading">رحلة داخل المتحف</h2>
+<p class="sub">اكتشف قاعات الحضارة العراقية عبر محطات تفاعلية.</p>
+<div class="extra-grid">
+ <div class="extra-card">
+  <h3>قاعة سومر</h3>
+  <p>رحلة إلى المدن السومرية والكتابة والموسيقى والمعابد.</p>
+  <button onclick="museumShow('sumer')">دخول القاعة</button>
+  <div class="extra-content" id="sumer">كانت سومر من أقدم المراكز الحضرية في جنوب بلاد الرافدين. شهدت تطور المدن والكتابة المسمارية والإدارة والمعابد، وازدهرت فيها مدن مثل أور وأوروك ولكش.</div>
+ </div>
+ <div class="extra-card">
+  <h3>قاعة بابل</h3>
+  <p>تعرف على الممالك البابلية وعمارتها وقوانينها.</p>
+  <button onclick="museumShow('babylon')">دخول القاعة</button>
+  <div class="extra-content" id="babylon">برزت بابل بوصفها مركزاً سياسياً وثقافياً مهماً. ارتبط اسمها بحمورابي ونبوخذ نصر الثاني وبوابة عشتار والزخارف بالطابوق المزجج.</div>
+ </div>
+ <div class="extra-card">
+  <h3>قاعة آشور</h3>
+  <p>اكتشف المدن الآشورية والنحت والقصور الملكية.</p>
+  <button onclick="museumShow('assyria')">دخول القاعة</button>
+  <div class="extra-content" id="assyria">اشتهرت الحضارة الآشورية بمدنها الكبرى مثل نينوى وآشور ونمرود، وبالقصور والمنحوتات الجدارية التي وثقت مشاهد من الحياة والحملات الملكية.</div>
+ </div>
+</div>
+</section>
+
+<section class="extra-section" id="timeline">
+<h2 class="heading">الخط الزمني لحضارات العراق</h2>
+<p class="sub">محطات تاريخية مرتبة لفهم تعاقب الحضارات.</p>
+<div class="timeline-item"><h3>العصر الحجري</h3><p>المستوطنات البشرية الأولى وتطور الزراعة والاستقرار.</p></div>
+<div class="timeline-item"><h3>السومريون</h3><p>نشوء المدن والكتابة المسمارية في جنوب بلاد الرافدين.</p></div>
+<div class="timeline-item"><h3>الأكديون</h3><p>قيام دولة واسعة ارتبطت بالملك سرجون الأكدي.</p></div>
+<div class="timeline-item"><h3>البابليون</h3><p>ازدهار بابل والقانون والعلوم والعمارة.</p></div>
+<div class="timeline-item"><h3>الآشوريون</h3><p>تطور المدن والقصور والفنون والنقوش الملكية.</p></div>
+<div class="timeline-item"><h3>العصر الساساني</h3><p>ازدهار المدائن وعمارتها الضخمة وإيوان كسرى.</p></div>
+<div class="timeline-item"><h3>العصور الإسلامية</h3><p>ازدهار بغداد والعلوم والفنون والعمارة الإسلامية.</p></div>
+</section>
+
+<section class="extra-section" id="heritageMap">
+<h2 class="heading">خريطة آثار العراق</h2>
+<p class="sub">استكشف مواقع أثرية عراقية على الخريطة.</p>
+<iframe class="map-frame" title="خريطة آثار العراق" loading="lazy"
+src="https://www.openstreetmap.org/export/embed.html?bbox=38.5%2C29.5%2C49.5%2C37.5&layer=mapnik"></iframe>
+<p class="note">الخريطة تعرض جغرافية العراق العامة، وليست قاعدة بيانات دقيقة لمواقع الآثار.</p>
+</section>
+
+<section class="extra-section" id="cuneiformLab">
+<h2 class="heading">مختبر الكتابة المسمارية</h2>
+<p class="sub">تعرف على فكرة الكتابة المسمارية وكيفية تشكل علاماتها.</p>
+<div class="extra-card">
+<h3>كيف كانت تتم الكتابة؟</h3>
+<p>كان الكاتب يستخدم قلماً من القصب للضغط على لوح طيني لين، فتظهر علامات تشبه الأوتاد. ثم يترك اللوح ليجف أو يقوم بشوائه.</p>
+<label>اكتب كلمة للتجربة التعليمية:</label>
+<input id="cuneiformInput" placeholder="اكتب كلمة هنا">
+<button class="extra-btn" onclick="cuneiformDemo()">عرض الكلمة</button>
+<p id="cuneiformOutput"></p>
+<p class="note">هذه تجربة توضيحية وليست ترجمة حقيقية إلى اللغة السومرية أو المسمارية.</p>
+</div>
+</section>
+
+<section class="extra-section" id="quiz">
+<h2 class="heading">اختبر معلوماتك التاريخية</h2>
+<p class="sub">مسابقة قصيرة عن حضارات العراق.</p>
+<div class="extra-card">
+<h3 id="quizQuestion">أين تقع مدينة أور الأثرية؟</h3>
+<div id="quizAnswers"></div>
+<p id="quizResult"></p>
+<p id="quizScore">النقاط: 0</p>
+<button class="extra-btn" onclick="nextQuiz()">السؤال التالي</button>
+</div>
+</section>
+
+<section class="extra-section" id="pastPresent">
+<h2 class="heading">الماضي والحاضر</h2>
+<p class="sub">قارن بين المعالم الأثرية وما بقي منها اليوم.</p>
+<div class="extra-grid">
+ <div class="extra-card">
+  <h3>بابل قديماً</h3>
+  <p>مدينة ذات أسوار وبوابات ومعابد ومراكز احتفالية.</p>
+  <img width="100%" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ishtar_gate_in_Pergamon_museum.jpg" alt="بوابة عشتار">
+  <p>بوابة عشتار المعروضة في متحف بيرغامون.</p>
+ </div>
+ <div class="extra-card">
+  <h3>بابل اليوم</h3>
+  <p>موقع أثري في محافظة بابل، يضم بقايا المدينة القديمة وآثارها المكشوفة.</p>
+  <img width="100%" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_of_babylon.jpg" alt="أسد بابل">
+  <p>أسد بابل، أحد رموز الموقع الأثري.</p>
+ </div>
+</div>
+<p class="note">الصور شواهد أثرية حالية وليست إعادة بناء فوتوغرافية لشكل المدينة القديم.</p>
+</section>
+
+<section class="extra-section" id="threeD">
+<h2 class="heading">قاعة العرض ثلاثي الأبعاد</h2>
+<p class="sub">مساحة مخصصة لعرض النماذج الرقمية للقطع الأثرية.</p>
+<div class="extra-card">
+<h3>نموذج القطعة الأثرية</h3>
+<p>يمكن عرض نموذج ثلاثي الأبعاد حقيقي عند إضافة ملف بصيغة GLB أو GLTF.</p>
+<input type="file" id="modelFile" accept=".glb,.gltf">
+<div id="modelViewer" style="width:100%;min-height:250px"></div>
+<p class="note">لا يتم تحويل الصورة إلى مجسم ثلاثي الأبعاد تلقائياً. يلزم ملف نموذج ثلاثي الأبعاد.</p>
+</div>
+</section>
+
+<script>
+function museumShow(id){
+ document.querySelectorAll('.extra-content').forEach(x=>x.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+}
+function cuneiformDemo(){
+ const v=document.getElementById('cuneiformInput').value.trim();
+ document.getElementById('cuneiformOutput').textContent=
+ v ? 'نص التجربة: '+v+' 𒀭 𒂗 𒆠' : 'اكتب كلمة أولاً.';
+}
+const quizData=[
+ {q:'أين تقع مدينة أور؟',a:['ذي قار','نينوى','أربيل'],c:0},
+ {q:'ما اسم الكتابة القديمة في بلاد الرافدين؟',a:['الهيروغليفية','المسمارية','اللاتينية'],c:1},
+ {q:'من أشهر ملوك بابل؟',a:['حمورابي','الإسكندر','كورش'],c:0},
+ {q:'ما القطعة الموسيقية الشهيرة المكتشفة في أور؟',a:['قيثارة أور','ناي آشوري','طبل بابل'],c:0},
+ {q:'أين يقع طاق كسرى؟',a:['المدائن','أور','الحضر'],c:0}
+];
+let quizIndex=0,quizPoints=0;
+function drawQuiz(){
+ const q=quizData[quizIndex];
+ document.getElementById('quizQuestion').textContent=q.q;
+ document.getElementById('quizAnswers').innerHTML=q.a.map((a,i)=>
+ `<button class="extra-btn" style="margin:5px" onclick="answerQuiz(${i})">${a}</button>`).join('');
+ document.getElementById('quizResult').textContent='';
+}
+function answerQuiz(i){
+ const q=quizData[quizIndex];
+ const buttons=document.querySelectorAll('#quizAnswers button');
+ buttons.forEach(b=>b.disabled=true);
+ if(i===q.c){quizPoints++;document.getElementById('quizResult').textContent='إجابة صحيحة! أحسنت.';}
+ else{document.getElementById('quizResult').textContent='إجابة غير صحيحة. الإجابة: '+q.a[q.c];}
+ document.getElementById('quizScore').textContent='النقاط: '+quizPoints;
+}
+function nextQuiz(){
+ quizIndex=(quizIndex+1)%quizData.length;
+ if(quizIndex===0)quizPoints=0;
+ drawQuiz();
+ document.getElementById('quizScore').textContent='النقاط: '+quizPoints;
+}
+drawQuiz();
+document.getElementById('modelFile').addEventListener('change',function(){
+ const f=this.files[0];
+ if(!f)return;
+ const url=URL.createObjectURL(f);
+ document.getElementById('modelViewer').innerHTML=
+ `<model-viewer src="${url}" camera-controls auto-rotate style="width:100%;height:350px;background:#222"></model-viewer>`;
+ if(!document.querySelector('script[data-model-viewer]')){
+  const s=document.createElement('script');
+  s.type='module';s.dataset.modelViewer='true';
+  s.src='https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js';
+  document.head.appendChild(s);
+ }
+});
+</script>
+<!-- END NEW FEATURES -->
 </body>
 </html>
