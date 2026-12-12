@@ -221,9 +221,24 @@ function toggleLang(){
  document.documentElement.lang=english?'en':'ar';
  document.documentElement.dir=english?'ltr':'rtl';
 
- ['heroTitle','heroText','heroButton','placesTitle','placesSub','aboutTitle','closeButton','listenButton','stopButton','footerTitle','footerTagline'].forEach(id=>{
- document.getElementById(id).textContent=t[id];
- });
+ const translations={
+ heroTitle:'heroTitle',
+ heroText:'heroText',
+ heroButton:'heroButton',
+ placesTitle:'placesTitle',
+ placesSub:'placesSub',
+ aboutTitle:'aboutTitle',
+ closeButton:'close',
+ listenButton:'listen',
+ stopButton:'stop',
+ footerTitle:'footerTitle',
+ footerTagline:'footerTagline'
+};
+
+Object.entries(translations).forEach(([id,key])=>{
+ document.getElementById(id).textContent=t[key];
+}); 
+
 
  document.getElementById('search').placeholder=t.search;
 
