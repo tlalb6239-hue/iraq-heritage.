@@ -1,1 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRAQ HERITAGE | متحف العراق الرقمي</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+ --gold:#d6ad58;
+ --bg:#0b0d10;
+ --panel:#171b21;
+ --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#f5f1e8;
+ font-family:'Cairo',sans-serif;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 7%;
+ border-bottom:1px solid #393126;
+ background:#0b0d10;
+}
+.logo{
+ color:var(--gold);
+ font-size:22px;
+ font-weight:800;
+}
+button{
+ cursor:pointer;
+ font-family:inherit;
+}
+.lang,.gold-btn{
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:transparent;
+ padding:10px 17px;
+ border-radius:8px;
+}
+.hero{
+ min-height:430px;
+ padding:80px 8%;
+ display:flex;
+ align-items:center;
+ background:linear-gradient(90deg,#0b0d10ee,#0b0d1088),
+ url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.hero h1{
+ color:var(--gold);
+ font-size:clamp(35px,6vw,65px);
+ margin:0;
+}
+.hero p{
+ max-width:650px;
+ color:#ddd;
+ line-height:2;
+ font-size:18px;
+}
+section{padding:45px 7%}
+.heading{color:var(--gold);font-size:28px}
+.sub{color:var(--muted)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+.site,.feature{
+ background:var(--panel);
+ border:1px solid #393126;
+ border-radius:13px;
+ overflow:hidden;
+}
+.site img{
+ width:100%;
+ height:165px;
+ object-fit:cover;
+}
+.site-content,.feature{padding:18px}
+.site h3,.feature h3{color:var(--gold)}
+.site p,.feature p{color:#ccc;line-height:1.9}
+.action{
+ background:var(--gold);
+ color:#17130b;
+ border:0;
+ padding:10px 16px;
+ border-radius:7px;
+ font-weight:bold;
+}
+input{
+ background:var(--panel);
+ color:white;
+ border:1px solid #555;
+ padding:12px;
+ border-radius:8px;
+ font-family:inherit;
+ width:100%;
+ margin:8px 0;
+}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#888;
+ border-top:1px solid #333;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:10;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal-box{
+ background:var(--panel);
+ border:1px solid var(--gold);
+ border-radius:14px;
+ padding:25px;
+ max-width:600px;
+ width:100%;
+}
+.modal-box h2{color:var(--gold)}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ section{padding:35px 5%}
+ .hero{padding:55px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">IRAQ HERITAGE</div>
+ <button class="lang" onclick="toggleLang()">English / العربية</button>
+</header>
+
+<div class="hero">
+ <div>
+  <h1 id="heroTitle">من أرض الحضارات، إلى ذاكرة العالم.</h1>
+  <p id="heroText">
+   اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.
+  </p>
+  <button class="action" onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">
+   اكتشف المعالم
+  </button>
+ </div>
+</div>
+
+<section id="places">
+ <h2 class="heading">المعالم التاريخية</h2>
+ <p class="sub">رحلة بين صفحات التاريخ العراقي.</p>
+ <input id="search" placeholder="ابحث عن معلم تاريخي..." oninput="renderSites()">
+ <div class="grid" id="sites"></div>
+</section>
+</body>
+</html>
 
