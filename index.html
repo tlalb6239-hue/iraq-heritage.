@@ -4,114 +4,1115 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IRAQ HERITAGE | متحف العراق الرقمي</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@font-face{font-family:ZAIN;src:url('./ZAIN-400.ttf')}
-:root{--gold:#d6ad58;--bg:#090b0e;--panel:#171b21;--muted:#b9b6ae}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f1e8;font-family:'IBM Plex Sans Arabic',sans-serif}
-.logo,.hero h1,.heading,.site h3,.feature h3,.modal-box h2{font-family:ZAIN,'IBM Plex Sans Arabic',sans-serif}
-html[lang="en"] body,html[lang="en"] body *{font-family:'Manrope',sans-serif}
-html[lang="en"] .logo,html[lang="en"] .hero h1,html[lang="en"] .heading,html[lang="en"] .site h3,html[lang="en"] .feature h3,html[lang="en"] .modal-box h2{font-family:'Playfair Display',serif}
-header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #493a20;gap:16px}
-.logo{color:var(--gold);font-size:24px;font-weight:bold;letter-spacing:1px}
-button,input{font:inherit}
-button{cursor:pointer}
-.lang,.btn{padding:10px 17px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold)}
-.hero{padding:85px 8%;min-height:390px;background:linear-gradient(90deg,#080a0eee,#080a0e88),url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1600&q=85') center/cover}
-.hero h1{font-size:clamp(34px,6vw,60px);color:var(--gold);margin:15px 0}
-.hero p{font-size:19px;line-height:2;max-width:700px}
-.action{background:var(--gold);color:#17130b;border:0;border-radius:8px;padding:12px 22px}
-section{padding:45px 7%}
-.heading{color:var(--gold);font-size:29px}
-.sub{color:var(--muted)}
-input{width:100%;padding:13px;border-radius:8px;border:1px solid #555;background:var(--panel);color:white;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.site,.feature{background:var(--panel);border:1px solid #393126;border-radius:13px;overflow:hidden}
-.site img{width:100%;height:175px;object-fit:cover}
-.site-content{padding:18px}
-.site h3,.feature h3{color:var(--gold)}
-.site p,.feature p{color:#ccc;line-height:1.9}
-.feature{padding:20px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:24px;max-width:650px;width:100%;max-height:90vh;overflow:auto}
-.modal-box h2{color:var(--gold)}
-.close{float:inline-start;color:#fff;background:#333;border:0;padding:8px 13px;border-radius:6px}
-..modal-box{position:relative}
-.close{display:block;float:none;margin-inline-start:auto;margin-bottom:16px;min-height:44px}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;position:sticky;bottom:0;background:var(--panel);z-index:2}
-.modal-actions button{flex:1 1 180px;min-height:48px}
-@media(max-width:600px){
-.modal{padding:10px}
-.modal-box{padding:18px;max-height:calc(100dvh - 20px);overflow-y:auto}
-.modal-actions button{flex:1 1 100%;width:100%}
-} 
-footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333;line-height:2}
-.empty{color:#ddd;padding:15px}
-@media(max-width:600px){header{padding:14px 5%}section{padding:35px 5%}.hero{padding:55px 6%}}
+@font-face {
+  font-family: ZAIN;
+  src: url('./ZAIN-400.ttf');
+}
+
+:root {
+  --gold: #d6ad58;
+  --gold-light: #f0d28c;
+  --bg: #090b0e;
+  --panel: #171b21;
+  --muted: #b9b6ae;
+  --border: #493a20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f5f1e8;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+html[lang="en"] body,
+html[lang="en"] body * {
+  font-family: 'Manrope', sans-serif;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .logo {
+  font-family: 'Playfair Display', serif;
+}
+
+h1, h2, h3, .logo {
+  font-family: ZAIN, 'IBM Plex Sans Arabic', sans-serif;
+}
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  background: #090b0eee;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.lang, .btn {
+  padding: 10px 17px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gold);
+}
+
+.action {
+  background: var(--gold);
+  color: #17130b;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.action:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.hero {
+  padding: 90px 8%;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #080a0ef5, #080a0e99),
+    url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  color: var(--gold);
+  margin: 10px 0;
+  max-width: 850px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 2;
+  max-width: 720px;
+  color: #e4e0d8;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+.heading {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #514936;
+  background: var(--panel);
+  color: white;
+  margin: 15px 0 25px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.site, .artifact, .feature {
+  background: var(--panel);
+  border: 1px solid #393126;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.site:hover, .artifact:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.site img, .artifact img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background: #222;
+}
+
+.site-content, .artifact-content {
+  padding: 18px;
+}
+
+.site h3, .artifact h3, .feature h3 {
+  color: var(--gold);
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.site p, .artifact p, .feature p {
+  color: #ccc;
+  line-height: 1.9;
+}
+
+.feature {
+  padding: 22px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000e;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-box {
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 22px;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.close {
+  display: block;
+  margin-inline-start: auto;
+  margin-bottom: 15px;
+  color: white;
+  background: #333;
+  border: 0;
+  padding: 10px 15px;
+  border-radius: 7px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, .9fr) 1.1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #66512b;
+  position: sticky;
+  top: 0;
+}
+
+.detail-text h2 {
+  color: var(--gold);
+  font-size: 30px;
+  margin-top: 0;
+}
+
+.detail-text p {
+  color: #e0ddd6;
+  line-height: 2.1;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.detail-text .info {
+  color: var(--gold-light);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #55452b;
+  position: sticky;
+  bottom: -22px;
+  background: var(--panel);
+}
+
+.modal-actions button {
+  flex: 1 1 180px;
+  min-height: 48px;
+}
+
+.note {
+  font-size: 13px !important;
+  color: #aaa !important;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #999;
+  border-top: 1px solid #333;
+  line-height: 2;
+}
+
+.empty {
+  color: #ddd;
+  padding: 15px;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 14px 5%;
+  }
+
+  section {
+    padding: 38px 5%;
+  }
+
+  .hero {
+    padding: 60px 6%;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-image {
+    position: static;
+    max-height: 260px;
+  }
+
+  .modal {
+    padding: 8px;
+  }
+
+  .modal-box {
+    padding: 15px;
+    max-height: 96vh;
+  }
+
+  .modal-actions button {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">IRAQ HERITAGE</div>
-<button class="lang" id="languageButton" onclick="toggleLang()">English / العربية</button>
+  <div class="logo">IRAQ HERITAGE</div>
+  <button class="lang" id="languageButton" onclick="toggleLang()">English / العربية</button>
 </header>
 
 <div class="hero">
-<h1 id="heroTitle">من أرض الحضارات، إلى ذاكرة العالم.</h1>
-<p id="heroText">اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.</p>
-<button class="action" id="heroButton" onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">اكتشف المعالم</button>
+  <h1 id="heroTitle">من أرض الحضارات، إلى ذاكرة العالم.</h1>
+  <p id="heroText">
+    اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية
+    في تجربة رقمية تجمع المعرفة والتكنولوجيا.
+  </p>
+  <button class="action" id="heroButton"
+    onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">
+    اكتشف المعالم
+  </button>
 </div>
 
 <section id="places">
-<h2 class="heading" id="placesTitle">المعالم التاريخية</h2>
-<p class="sub" id="placesSub">رحلة بين صفحات التاريخ العراقي.</p>
-<input id="search" placeholder="ابحث عن معلم تاريخي..." oninput="renderSites()">
-<div class="grid" id="sites"></div>
+  <h2 class="heading" id="placesTitle">المعالم التاريخية</h2>
+  <p class="sub" id="placesSub">رحلة بين صفحات التاريخ العراقي.</p>
+  <input id="search" placeholder="ابحث عن معلم تاريخي..." oninput="renderSites()">
+  <div class="grid" id="sites"></div>
+</section>
+
+<section id="artifacts">
+  <h2 class="heading" id="artifactsTitle">القطع الأثرية</h2>
+  <p class="sub" id="artifactsSub">
+    مقتنيات وشواهد مادية تكشف جوانب من حياة سكان بلاد الرافدين.
+  </p>
+  <div class="grid" id="artifactsGrid"></div>
 </section>
 
 <section>
-<h2 class="heading" id="aboutTitle">اكتشف حضارة العراق</h2>
-<div class="grid">
-<div class="feature"><h3 data-i18n="feature1Title">المرشد الصوتي</h3><p data-i18n="feature1Text">استمع إلى معلومات تاريخية عن المعالم باللغة العربية أو الإنجليزية.</p></div>
-<div class="feature"><h3 data-i18n="feature2Title">رحلة عبر الزمن</h3><p data-i18n="feature2Text">تعرف على المدن والحضارات القديمة وإرثها التاريخي.</p></div>
-<div class="feature"><h3 data-i18n="feature3Title">المتحف الرقمي</h3><p data-i18n="feature3Text">اكتشف القطع الأثرية والشخصيات التي صنعت تاريخ العراق.</p></div>
-</div>
+  <h2 class="heading" id="aboutTitle">اكتشف حضارة العراق</h2>
+  <div class="grid">
+    <div class="feature">
+      <h3 data-i18n="feature1Title">المرشد الصوتي</h3>
+      <p data-i18n="feature1Text">استمع إلى معلومات تاريخية عن المعالم باللغة العربية أو الإنجليزية.</p>
+    </div>
+    <div class="feature">
+      <h3 data-i18n="feature2Title">رحلة عبر الزمن</h3>
+      <p data-i18n="feature2Text">تعرف على المدن والحضارات القديمة وإرثها التاريخي.</p>
+    </div>
+    <div class="feature">
+      <h3 data-i18n="feature3Title">المتحف الرقمي</h3>
+      <p data-i18n="feature3Text">اكتشف القطع الأثرية والشخصيات التي صنعت تاريخ العراق.</p>
+    </div>
+  </div>
 </section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-<div class="modal-box">
-<button class="close" id="closeButton" onclick="closeModal()">إغلاق ✕</button>
-<div id="details"></div>
-<div class="modal-actions">
-<button class="action" id="listenButton" onclick="speakSite()">▶ استمع إلى المرشد الصوتي</button>
-<button class="btn" id="stopButton" onclick="stopSpeech()">إيقاف الصوت</button>
-</div>
-</div>
+  <div class="modal-box">
+    <button class="close" id="closeButton" onclick="closeModal()">إغلاق ✕</button>
+    <div id="details"></div>
+    <div class="modal-actions">
+      <button class="action" id="listenButton" onclick="speakCurrent()">▶ استمع إلى المرشد الصوتي</button>
+      <button class="btn" id="stopButton" onclick="stopSpeech()">إيقاف الصوت</button>
+    </div>
+  </div>
 </div>
 
-<footer><span id="footerTitle">IRAQ HERITAGE · متحف العراق الرقمي</span><br><span id="footerTagline">من أرض الحضارات، إلى ذاكرة العالم.</span></footer>
+<footer>
+  <span id="footerTitle">IRAQ HERITAGE · متحف العراق الرقمي</span>
+  <br>
+  <span id="footerTagline">من أرض الحضارات، إلى ذاكرة العالم.</span>
+</footer>
 
 <script>
-const sites=[
-{id:1,ar:"بابل",en:"Babylon",periodAr:"الحضارة البابلية",periodEn:"Babylonian Civilization",yearsAr:"مدينة ازدهرت خصوصاً في الألفية الثانية والأولى قبل الميلاد",yearsEn:"A city that flourished especially during the second and first millennia BCE.",descAr:"كانت بابل من أبرز مدن بلاد الرافدين، واشتهرت بمكانتها السياسية والثقافية وبقايا أسوارها ومعالمها الأثرية. ارتبط اسمها بالملك نبوخذ نصر الثاني.",descEn:"Babylon was one of the most prominent cities of Mesopotamia. It was renowned for its political and cultural importance, its city walls and archaeological remains, and its association with King Nebuchadnezzar II.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",locationAr:"محافظة بابل",locationEn:"Babylon Governorate"},
-{id:2,ar:"مدينة أور",en:"Ur",periodAr:"الحضارة السومرية",periodEn:"Sumerian Civilization",yearsAr:"ازدهرت خلال الألفية الثالثة قبل الميلاد",yearsEn:"Flourished during the third millennium BCE.",descAr:"مدينة سومرية قديمة، تشتهر بالزقورة العظيمة والمقابر الملكية، وتعد من أهم المراكز الدينية والسياسية في جنوب بلاد الرافدين.",descEn:"An ancient Sumerian city famous for its Great Ziggurat and Royal Cemetery. It was one of the major religious and political centres of southern Mesopotamia.",img:"https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=800",locationAr:"محافظة ذي قار",locationEn:"Dhi Qar Governorate"},
-{id:3,ar:"نينوى",en:"Nineveh",periodAr:"الحضارة الآشورية",periodEn:"Assyrian Civilization",yearsAr:"بلغت أوجها في القرن السابع قبل الميلاد",yearsEn:"Reached its height in the seventh century BCE.",descAr:"كانت نينوى عاصمة آشورية بارزة، واحتضنت قصوراً ومنحوتات ومكتبة آشور بانيبال الشهيرة التي حفظت آلاف النصوص المسمارية.",descEn:"Nineveh was a major Assyrian capital, home to palaces, sculptures and the famous Library of Ashurbanipal, which preserved thousands of cuneiform texts.",img:"https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800",locationAr:"محافظة نينوى",locationEn:"Nineveh Governorate"},
-{id:4,ar:"الحضر",en:"الحضر (Hatra)",periodAr:"مملكة الحضر",periodEn:"Kingdom of Hatra",yearsAr:"ازدهرت في القرون الأولى للميلاد",yearsEn:"Flourished during the early centuries CE.",descAr:"مدينة أثرية محصنة ومركز مهم في شمال بلاد الرافدين، وتمتاز بمعابدها التي تمزج تأثيرات معمارية متعددة.",descEn:"A fortified ancient city and an important centre in northern Mesopotamia, known for temples that combine several architectural influences.",img:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800",locationAr:"محافظة نينوى",locationEn:"Nineveh Governorate"},
-{id:5,ar:"قلعة أربيل",en:"Erbil Citadel",periodAr:"تاريخ حضري متواصل",periodEn:"A Long History of Urban Settlement",yearsAr:"من أقدم المستوطنات المأهولة باستمرار",yearsEn:"One of the world's oldest continuously inhabited settlements.",descAr:"تقع على تل أثري مرتفع في قلب أربيل، وتحكي طبقاتها المعمارية قصة استيطان بشري طويل في المنطقة.",descEn:"Located on an elevated archaeological mound in the heart of Erbil, its architectural layers tell the story of a long history of human settlement.",img:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800",locationAr:"محافظة أربيل",locationEn:"Erbil Governorate"},
-{id:6,ar:"سامراء",en:"Samarra",periodAr:"العصر العباسي",periodEn:"Abbasid Era",yearsAr:"تأسست عاصمة عباسية في القرن التاسع الميلادي",yearsEn:"Established as an Abbasid capital in the ninth century CE.",descAr:"اشتهرت سامراء بتخطيطها الحضري الكبير وبالجامع الكبير ومئذنته الملوية، وهي من أبرز شواهد العمارة العباسية.",descEn:"Samarra is renowned for its vast urban plan, the Great Mosque and its distinctive spiral minaret, among the finest examples of Abbasid architecture.",img:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=800",locationAr:"محافظة صلاح الدين",locationEn:"Saladin Governorate"},
-{id:7,ar:"طاق كسرى",en:"Taq Kasra",periodAr:"العصر الساساني",periodEn:"Sasanian Era",yearsAr:"يرجع إلى العصر الساساني",yearsEn:"Dates back to the Sasanian period.",descAr:"إيوان مدائن كسرى من أشهر الشواهد المعمارية الساسانية، ويتميز بقوسه الضخم الذي يمثل إنجازاً معمارياً بارزاً.",descEn:"The Arch of Ctesiphon is one of the best-known examples of Sasanian architecture, distinguished by its monumental vault and remarkable engineering.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",locationAr:"المدائن، محافظة بغداد",locationEn:"Al-Mada'in, Baghdad Governorate"}
+const sites = [
+{
+id:1,
+ar:"بابل",
+en:"Babylon",
+periodAr:"الحضارة البابلية",
+periodEn:"Babylonian Civilization",
+yearsAr:"ازدهرت خصوصاً في الألفية الثانية والأولى قبل الميلاد",
+yearsEn:"Flourished especially during the second and first millennia BCE.",
+locationAr:"محافظة بابل",
+locationEn:"Babylon Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Ishtar_Gate_in_Pergamon_Museum.jpg",
+descAr:`تعد بابل واحدة من أشهر مدن العالم القديم.
+نشأت في منطقة وسط بلاد الرافدين بالقرب من نهر الفرات.
+أصبحت مركزاً سياسياً وثقافياً مهماً في تاريخ العراق.
+ارتبط اسمها بتاريخ الممالك البابلية القديمة والحديثة.
+شهدت المدينة مراحل متعددة من التوسع العمراني.
+برزت مكانتها خلال حكم الملك حمورابي.
+اشتهر حمورابي بإصدار مجموعة قوانين مكتوبة.
+تعد شريعة حمورابي من أشهر النصوص القانونية القديمة.
+ساعد موقع بابل على ازدهار الزراعة والتجارة.
+اعتمد سكان المنطقة على مياه الفرات في الري.
+كانت المدينة مركزاً للحرف والصناعات المختلفة.
+ازدهرت فيها أعمال البناء باستخدام الطابوق.
+استعمل البناؤون الطابوق المزجج في تزيين بعض المباني.
+ارتبطت بابل بالملك نبوخذ نصر الثاني.
+شهد عهده توسعاً كبيراً في بناء المدينة.
+أعيد بناء أجزاء من الأسوار والبوابات والمعابد.
+تعد بوابة عشتار من أشهر آثار بابل.
+زينت البوابة بصور حيوانات ورموز دينية.
+استخدم اللون الأزرق المزجج في أجزاء من زخارفها.
+كانت الأسود والثيران والتنانين رموزاً مهمة.
+ارتبطت المدينة بمعبد الإله مردوخ.
+كان مردوخ من أهم الآلهة في الديانة البابلية.
+تحدثت النصوص القديمة عن شوارع ومواكب احتفالية.
+كانت بابل ملتقى طرق تجارية وثقافية.
+وصل تأثيرها إلى مناطق واسعة من الشرق القديم.
+ارتبط اسمها أيضاً بالمعرفة والفلك والرياضيات.
+راقب علماء بابل حركة الأجرام السماوية.
+تركوا سجلات فلكية ذات قيمة تاريخية.
+تظهر الألواح المسمارية تفاصيل من حياتهم اليومية.
+ساهمت التنقيبات الأثرية في كشف أجزاء من المدينة.
+توجد آثار بابل اليوم ضمن موقع أثري واسع.
+أدرجت بابل على قائمة التراث العالمي لليونسكو عام 2019.
+تمثل المدينة شاهداً على تطور الحضارة في بلاد الرافدين.
+ما زالت بابل رمزاً بارزاً من رموز التاريخ العراقي.`,
+descEn:`Babylon is one of the most famous cities of the ancient world.
+It developed in central Mesopotamia near the Euphrates River.
+The city became an important political and cultural centre.
+Its history is connected with several Babylonian kingdoms.
+Babylon experienced many phases of urban expansion.
+Its importance grew during the reign of King Hammurabi.
+Hammurabi is famous for his written collection of laws.
+The Code of Hammurabi is among the best-known ancient legal texts.
+The city's location supported agriculture and trade.
+The people used Euphrates water for irrigation.
+Babylon was a centre for crafts and manufacturing.
+Builders made extensive use of mudbrick.
+Glazed bricks decorated some important buildings.
+King Nebuchadnezzar II is strongly associated with Babylon.
+During his reign the city underwent major building projects.
+Parts of its walls, gates and temples were rebuilt.
+The Ishtar Gate is among Babylon's most famous remains.
+Its decoration included images of animals and sacred symbols.
+Blue glazed surfaces were used in its decoration.
+Lions, bulls and dragons had important symbolic meanings.
+The city was associated with the temple of Marduk.
+Marduk was a major deity in Babylonian religion.
+Ancient texts describe ceremonial streets and processions.
+Babylon connected important commercial and cultural routes.
+Its influence reached many parts of the ancient Near East.
+The city was also associated with astronomy and mathematics.
+Babylonian scholars observed the movement of celestial bodies.
+They preserved valuable astronomical records.
+Cuneiform tablets reveal details of everyday life.
+Archaeological excavations uncovered parts of the ancient city.
+The remains form an extensive archaeological site.
+Babylon was added to UNESCO's World Heritage List in 2019.
+The city represents a major stage in Mesopotamian history.
+Babylon remains an important symbol of Iraqi heritage.`
+},
+{
+id:2,
+ar:"مدينة أور",
+en:"Ur",
+periodAr:"الحضارة السومرية",
+periodEn:"Sumerian Civilization",
+yearsAr:"ازدهرت خلال الألفية الثالثة قبل الميلاد",
+yearsEn:"Flourished during the third millennium BCE.",
+locationAr:"محافظة ذي قار",
+locationEn:"Dhi Qar Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Ziggurat_of_Ur.jpg",
+descAr:`كانت أور من أهم المدن السومرية في جنوب بلاد الرافدين.
+تقع آثارها قرب مدينة الناصرية في محافظة ذي قار.
+ازدهرت المدينة خلال الألفية الثالثة قبل الميلاد.
+كانت مركزاً سياسياً ودينياً واقتصادياً مهماً.
+ارتبط تاريخها بالممالك السومرية القديمة.
+ساعد موقعها على الاتصال بالمناطق الزراعية والتجارية.
+اعتمد سكانها على الزراعة وتربية الحيوانات.
+استفادوا من الأنهار والقنوات في ري الأراضي.
+كانت أور مدينة منظمة ذات أحياء ومبانٍ متعددة.
+وجدت فيها ورش للحرفيين والصناع.
+اشتهرت بصناعة الأدوات والأواني المختلفة.
+استعمل سكانها الكتابة المسمارية في تسجيل شؤونهم.
+كُتبت النصوص على ألواح طينية.
+كشفت التنقيبات عن أرشيفات ونصوص مهمة.
+تعد الزقورة من أشهر معالم مدينة أور.
+ترتفع الزقورة على شكل طبقات متدرجة.
+ارتبطت الزقورة بالعبادة والطقوس الدينية.
+خصصت لعبادة الإله نانا إله القمر.
+كانت المعابد مركزاً مهماً في حياة السكان.
+شهدت المدينة مراحل بناء وترميم متعددة.
+ارتبطت أور بالملك أور نمو.
+أسس أور نمو سلالة أور الثالثة.
+اشتهرت هذه السلالة بنشاطها الإداري والعمراني.
+عثر علماء الآثار على مقابر ملكية في المدينة.
+احتوت بعض المقابر على مقتنيات ثمينة.
+كشفت المقابر عن جوانب من الطقوس الجنائزية.
+عثر على آلات موسيقية قديمة في الموقع.
+من أشهرها القيثارة السومرية المعروفة بآلة أور.
+توضح المكتشفات مستوى الفن والحرف في المجتمع.
+تساعد آثار أور على فهم الحياة السومرية.
+ما زالت الزقورة قائمة بوصفها معلماً أثرياً بارزاً.
+يمثل الموقع جزءاً مهماً من تاريخ جنوب العراق.
+تعد أور من أبرز رموز الحضارة السومرية.`,
+descEn:`Ur was one of the most important Sumerian cities in southern Mesopotamia.
+Its remains lie near Nasiriyah in Dhi Qar Governorate.
+The city flourished during the third millennium BCE.
+It was an important political, religious and economic centre.
+Its history is connected with the ancient Sumerian kingdoms.
+Its location supported contact with agricultural and trading regions.
+The inhabitants practised farming and animal husbandry.
+They used rivers and canals to irrigate fields.
+Ur was an organised city with several districts and buildings.
+Workshops served different crafts and occupations.
+The city was known for tools and manufactured objects.
+Its people used cuneiform writing to record information.
+Texts were written on clay tablets.
+Excavations uncovered important archives and documents.
+The ziggurat is the best-known monument at Ur.
+It rises in several stepped levels.
+The structure was connected with religious ceremonies.
+It was dedicated to Nanna, the moon god.
+Temples played an important role in public life.
+The city experienced several building and restoration phases.
+Ur is associated with King Ur-Nammu.
+Ur-Nammu founded the Third Dynasty of Ur.
+This dynasty was known for administration and construction.
+Archaeologists discovered royal tombs at the site.
+Some tombs contained valuable objects.
+The burials reveal ancient funerary practices.
+Ancient musical instruments were also discovered.
+The famous lyres of Ur are among these finds.
+The objects demonstrate the skill of ancient craftspeople.
+The remains help explain Sumerian society.
+The ziggurat still stands as a major archaeological monument.
+The site is an important part of southern Iraqi history.
+Ur remains a powerful symbol of Sumerian civilisation.`
+},
+{
+id:3,
+ar:"نينوى",
+en:"Nineveh",
+periodAr:"الحضارة الآشورية",
+periodEn:"Assyrian Civilization",
+yearsAr:"بلغت أوجها في القرن السابع قبل الميلاد",
+yearsEn:"Reached its height in the seventh century BCE.",
+locationAr:"محافظة نينوى",
+locationEn:"Nineveh Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lamassu_Louvre_AO19857.jpg",
+descAr:`كانت نينوى من أعظم مدن الإمبراطورية الآشورية.
+تقع آثارها قرب مدينة الموصل الحالية.
+امتدت المدينة على ضفاف نهر دجلة.
+أصبحت عاصمة آشورية مهمة في عهد الملك سنحاريب.
+شهدت المدينة توسعاً عمرانياً واسعاً.
+أنشئت فيها قصور ضخمة ومبانٍ رسمية.
+اشتهرت بواباتها وأسوارها الدفاعية.
+كانت الأسوار تحيط بمناطق واسعة من المدينة.
+زينت القصور بمنحوتات حجرية ضخمة.
+من أشهرها الثيران المجنحة المعروفة باللاماسو.
+كانت هذه المنحوتات تحرس مداخل القصور.
+جمعت بين جسد الثور وأجنحة الطائر ووجه الإنسان.
+عكست المنحوتات القوة والهيبة الملكية.
+كانت نينوى مركزاً للإدارة الآشورية.
+عمل فيها كتبة وموظفون وجنود وحرفيون.
+استعملت اللغة الأكدية في كثير من النصوص.
+استخدمت الكتابة المسمارية في تدوين السجلات.
+ارتبطت المدينة بالملك آشور بانيبال.
+أنشأ آشور بانيبال مجموعة كبيرة من النصوص.
+عرفت هذه المجموعة باسم مكتبة آشور بانيبال.
+احتوت المكتبة على نصوص أدبية وعلمية ودينية.
+من أشهر النصوص ملحمة جلجامش.
+ساعدت الألواح المكتشفة على فهم تاريخ المنطقة.
+كانت نينوى مركزاً للفنون الآشورية.
+ظهرت على جدران القصور مشاهد الصيد والحروب.
+صورت النقوش تفاصيل الحياة الملكية.
+كما أظهرت الحيوانات والمناظر الطبيعية.
+ساهمت التنقيبات في كشف القصور والمعابد.
+تعرضت المدينة للتدمير في نهاية القرن السابع قبل الميلاد.
+بقيت آثارها مصدراً مهماً لدراسة آشور.
+تعد نينوى جزءاً أساسياً من تاريخ الموصل والعراق.
+يمثل موقعها شاهداً على قوة الإمبراطورية الآشورية.
+تحمل آثارها قيمة تاريخية وإنسانية كبيرة.`,
+descEn:`Nineveh was one of the greatest cities of the Assyrian Empire.
+Its remains lie near the modern city of Mosul.
+The city stood along the Tigris River.
+It became an important Assyrian capital under King Sennacherib.
+Nineveh experienced extensive urban development.
+Large palaces and official buildings were constructed.
+Its defensive walls and gates were famous.
+The walls surrounded a large urban area.
+Palaces were decorated with monumental stone reliefs.
+Among the best known are the winged lamassu figures.
+These sculptures guarded palace entrances.
+They combined a bull's body, bird wings and a human face.
+Their appearance expressed royal power and authority.
+Nineveh was a centre of Assyrian administration.
+Scribes, officials, soldiers and craftspeople worked there.
+Akkadian was used in many written records.
+Cuneiform script recorded administrative and literary texts.
+The city is closely associated with Ashurbanipal.
+Ashurbanipal collected a large body of written works.
+This collection became known as the Library of Ashurbanipal.
+It included literary, scientific and religious texts.
+One famous work is the Epic of Gilgamesh.
+The tablets help explain the history of the region.
+Nineveh was also a centre of Assyrian art.
+Palace walls displayed hunting and military scenes.
+Reliefs recorded aspects of royal life.
+They also depicted animals and landscapes.
+Excavations revealed palaces and temples.
+The city was destroyed near the end of the seventh century BCE.
+Its remains remain essential for the study of Assyria.
+Nineveh is central to the history of Mosul and Iraq.
+The site demonstrates the power of the Assyrian Empire.
+Its archaeological remains have great historical value.`
+},
+{
+id:4,
+ar:"الحضر",
+en:"Hatra",
+periodAr:"مملكة الحضر",
+periodEn:"Kingdom of Hatra",
+yearsAr:"ازدهرت في القرون الأولى للميلاد",
+yearsEn:"Flourished during the early centuries CE.",
+locationAr:"محافظة نينوى",
+locationEn:"Nineveh Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Hatra_ruins_Iraq.jpg",
+descAr:`الحضر مدينة أثرية مهمة في شمال العراق.
+تقع آثارها جنوب غرب مدينة الموصل.
+كانت مركزاً لمملكة عربية قديمة.
+ازدهرت خلال القرون الأولى للميلاد.
+استفادت المدينة من موقعها على طرق التجارة.
+ربطت بين مناطق بلاد الرافدين والشرق.
+كانت مدينة محصنة بأسوار قوية.
+أحيطت المدينة بتحصينات دفاعية متقدمة.
+ساعدت الأسوار على حماية السكان والمباني.
+اشتهرت الحضر بمعابدها الكبيرة.
+تميزت مبانيها بأقواس وأعمدة حجرية.
+ظهرت فيها تأثيرات معمارية متعددة.
+جمعت العمارة بين عناصر محلية وتأثيرات خارجية.
+كان للمعبد مكانة مركزية في المدينة.
+عثر الباحثون على نقوش وتماثيل دينية.
+تعكس المكتشفات تنوع المعتقدات في المجتمع.
+كانت اللغة الآرامية مستخدمة في عدد من النقوش.
+توضح النقوش أسماء شخصيات ومعبودات قديمة.
+شهدت المدينة نشاطاً تجارياً وحرفياً.
+استفادت من مرور القوافل التجارية.
+كانت الحضر ذات أهمية استراتيجية في المنطقة.
+واجهت تحديات سياسية وعسكرية في تاريخها.
+صمدت أمام محاولات حصار قديمة.
+تظهر آثارها براعة البنائين القدماء.
+تعد مبانيها من الشواهد المهمة على عمارة المنطقة.
+أدرجت الحضر ضمن قائمة التراث العالمي لليونسكو.
+ساعد الاعتراف العالمي على إبراز قيمتها.
+تعرض الموقع لأضرار خلال السنوات الماضية.
+تحتاج آثاره إلى حماية وصيانة مستمرة.
+تمثل الحضر نموذجاً للتفاعل الحضاري.
+تجمع آثارها بين ثقافات وتقاليد مختلفة.
+تعد من أهم المواقع الأثرية في العراق.
+تحمل المدينة ذاكرة تاريخية غنية.`,
+descEn:`Hatra is an important archaeological city in northern Iraq.
+Its remains lie southwest of Mosul.
+It was the centre of an ancient Arab kingdom.
+The city flourished during the early centuries CE.
+Its location benefited from regional trade routes.
+It connected parts of Mesopotamia with the wider East.
+Hatra was fortified with strong defensive walls.
+Its fortifications surrounded the urban settlement.
+The walls helped protect people and buildings.
+The city is famous for its large temples.
+Its architecture includes stone arches and columns.
+Several architectural influences appear in its buildings.
+Local traditions combined with outside influences.
+Temples occupied a central place in the city.
+Researchers found religious inscriptions and statues.
+These discoveries reveal diverse beliefs.
+Aramaic appears in a number of inscriptions.
+The texts preserve names of people and deities.
+The city supported trade and crafts.
+It benefited from passing commercial caravans.
+Hatra held strategic importance in the region.
+Its history included political and military challenges.
+It resisted ancient attempts to besiege it.
+Its remains demonstrate the skill of ancient builders.
+The buildings are important examples of regional architecture.
+Hatra was added to UNESCO's World Heritage List.
+International recognition highlighted its importance.
+The site suffered damage in recent years.
+Its remains require continued protection and conservation.
+Hatra demonstrates cultural interaction.
+Its architecture reflects several traditions.
+It is among Iraq's most important archaeological sites.
+The city preserves a rich historical memory.`
+},
+{
+id:5,
+ar:"قلعة أربيل",
+en:"Erbil Citadel",
+periodAr:"تاريخ استيطاني طويل",
+periodEn:"A Long History of Settlement",
+yearsAr:"من أقدم المواقع المأهولة باستمرار",
+yearsEn:"One of the world's oldest continuously inhabited settlements.",
+locationAr:"محافظة أربيل",
+locationEn:"Erbil Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Erbil_Citadel.jpg",
+descAr:`تقع قلعة أربيل في قلب مدينة أربيل.
+ترتفع القلعة فوق تل أثري واضح المعالم.
+تعد من أشهر المواقع التاريخية في إقليم كردستان.
+تمثل نموذجاً للاستيطان البشري طويل الأمد.
+تراكمت طبقات السكن فوق بعضها عبر قرون.
+تظهر القلعة ككتلة عمرانية مرتفعة.
+تحيط بها شوارع وساحات المدينة الحديثة.
+كان موقعها المرتفع يوفر مزايا دفاعية.
+ساعد الموقع على مراقبة المناطق المحيطة.
+تضم القلعة بيوتاً تقليدية متجاورة.
+تتميز البيوت بأبواب ونوافذ ذات طابع محلي.
+تظهر فيها تفاصيل من العمارة التقليدية.
+تتوزع الأزقة داخل النسيج العمراني القديم.
+كانت القلعة مركزاً للسكن والحياة اليومية.
+عاش فيها السكان ومارسوا أعمالهم.
+ارتبطت الحياة فيها بالتجارة والحرف.
+تغيرت مباني القلعة مع مرور الزمن.
+تعرضت بعض البيوت للترميم وإعادة التأهيل.
+ساهمت أعمال الصيانة في حماية أجزاء منها.
+تضم القلعة معالم ومبانٍ تاريخية متعددة.
+تعد بوابة القلعة مدخلاً مميزاً للموقع.
+يمكن للزائر مشاهدة المدينة من محيطها المرتفع.
+تعكس القلعة تاريخ أربيل الحضري.
+تربط بين الماضي والمدينة الحديثة.
+أدرجت القلعة على قائمة التراث العالمي عام 2014.
+يعكس الإدراج أهميتها الثقافية والتاريخية.
+تحتاج مبانيها إلى عناية مستمرة.
+تساعد الدراسات الأثرية على فهم طبقاتها.
+توضح القلعة تطور العمارة المحلية.
+تعد رمزاً بارزاً من رموز أربيل.
+تمثل شاهداً على الاستمرارية السكانية.
+تجمع بين القيمة المعمارية والتاريخية.
+وتبقى من أهم معالم العراق التراثية.`,
+descEn:`Erbil Citadel stands in the heart of Erbil.
+The citadel rises above a prominent archaeological mound.
+It is one of the best-known historic sites in Kurdistan.
+It represents a long history of human settlement.
+Layers of occupation accumulated over many centuries.
+The citadel appears as a raised urban settlement.
+Modern streets and squares surround the mound.
+Its elevated position offered defensive advantages.
+The location provided views over the surrounding area.
+The citadel contains closely grouped traditional houses.
+Many houses feature locally distinctive doors and windows.
+Their details reflect traditional architecture.
+Narrow lanes form part of the old urban layout.
+The citadel was a centre of residential life.
+People lived and worked within its walls.
+Daily life included trade and crafts.
+Buildings changed over the course of time.
+Some houses underwent restoration and rehabilitation.
+Conservation projects helped protect parts of the site.
+The citadel contains several historic structures.
+Its main gate forms a distinctive entrance.
+Visitors can view the modern city from the mound.
+The citadel reflects the urban history of Erbil.
+It connects the past with the present city.
+It was added to the World Heritage List in 2014.
+This recognition reflects its cultural importance.
+Its historic buildings require ongoing care.
+Archaeological research helps explain its layers.
+The citadel reveals the development of local architecture.
+It is a major symbol of Erbil.
+It demonstrates continuity of settlement.
+Its value is both architectural and historical.
+It remains one of Iraq's important heritage landmarks.`
+},
+{
+id:6,
+ar:"سامراء",
+en:"Samarra",
+periodAr:"العصر العباسي",
+periodEn:"Abbasid Era",
+yearsAr:"أصبحت عاصمة عباسية في القرن التاسع الميلادي",
+yearsEn:"Became an Abbasid capital in the ninth century CE.",
+locationAr:"محافظة صلاح الدين",
+locationEn:"Saladin Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Samarra.jpg",
+descAr:`سامراء مدينة تاريخية تقع على نهر دجلة.
+تقع شمال بغداد في محافظة صلاح الدين.
+اكتسبت أهمية كبيرة خلال العصر العباسي.
+اتخذها الخليفة المعتصم عاصمة للدولة العباسية.
+شهدت المدينة توسعاً عمرانياً واسعاً.
+أنشئت فيها قصور ومبانٍ إدارية كبيرة.
+امتدت المدينة على مساحة واسعة.
+تضمنت شوارع ومناطق سكنية منظمة.
+كانت مركزاً سياسياً وعسكرياً مهماً.
+ازدهرت فيها الفنون والعمارة.
+يعد الجامع الكبير من أشهر معالمها.
+يرتبط الجامع بتاريخ العمارة العباسية.
+تشتهر مئذنته الملوية بشكلها الحلزوني.
+تعد المئذنة من أبرز الرموز المعمارية في العراق.
+تظهر فيها فكرة الصعود حول برج مرتفع.
+استعمل الطابوق في تشييد أجزاء واسعة من المباني.
+تميزت العمارة بالزخارف الهندسية.
+كشفت التنقيبات عن قصور ومساكن.
+ظهرت في سامراء زخارف جصية مميزة.
+تساعد هذه الزخارف على دراسة الفن العباسي.
+كانت المدينة موطناً لفئات سكانية متنوعة.
+ارتبطت بتاريخ الخلفاء والجيش والإدارة.
+تراجعت مكانتها السياسية بعد انتقال مركز الحكم.
+لكن آثارها بقيت شاهداً على ازدهارها.
+تعد سامراء من أهم مواقع التراث الإسلامي.
+أدرجت على قائمة التراث العالمي لليونسكو.
+تضم المنطقة الأثرية مباني واسعة الانتشار.
+تساعد آثارها على فهم تخطيط المدن العباسية.
+تظهر فيها مهارة المعماريين القدماء.
+وتوضح تطور المساجد والقصور.
+تعد الملوية علامة مميزة للمدينة.
+تمثل سامراء مرحلة مهمة من تاريخ العراق.
+وتبقى من أبرز مدن الحضارة الإسلامية.`,
+descEn:`Samarra is a historic city located on the Tigris River.
+It lies north of Baghdad in Saladin Governorate.
+The city gained great importance during the Abbasid period.
+Caliph al-Mu'tasim made it an Abbasid capital.
+Samarra experienced extensive urban development.
+Large palaces and administrative buildings were constructed.
+The city extended across a very large area.
+It included streets and organised residential districts.
+It became an important political and military centre.
+Art and architecture flourished there.
+The Great Mosque is one of its best-known monuments.
+The mosque is associated with Abbasid architecture.
+Its spiral minaret is known as the Malwiya.
+The minaret is a major architectural symbol of Iraq.
+Its design features a rising spiral around a tower.
+Brick was widely used in the construction of buildings.
+Architecture included geometric decoration.
+Excavations revealed palaces and residential buildings.
+Samarra became known for its carved stucco decoration.
+These decorations help scholars study Abbasid art.
+The city was home to diverse groups of people.
+Its history is linked to caliphs, the army and government.
+Its political importance declined after the capital moved.
+Yet its remains preserve evidence of its former prosperity.
+Samarra is an important site of Islamic heritage.
+It is included on UNESCO's World Heritage List.
+The archaeological area contains widely spread remains.
+These remains help explain Abbasid urban planning.
+They demonstrate the skill of ancient architects.
+They also reveal developments in mosque and palace design.
+The Malwiya remains a distinctive city landmark.
+Samarra represents an important stage in Iraqi history.
+It remains a major centre of Islamic civilisation.`
+},
+{
+id:7,
+ar:"طاق كسرى",
+en:"Taq Kasra",
+periodAr:"العصر الساساني",
+periodEn:"Sasanian Era",
+yearsAr:"يرجع إلى العصر الساساني",
+yearsEn:"Dates to the Sasanian period.",
+locationAr:"المدائن، محافظة بغداد",
+locationEn:"Al-Mada'in, Baghdad Governorate",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Taq_Kasra.jpg",
+descAr:`طاق كسرى من أشهر الآثار الساسانية في العراق.
+يقع في منطقة المدائن جنوب بغداد.
+يعرف أيضاً باسم إيوان كسرى.
+كان جزءاً من مجمع معماري ملكي قديم.
+ارتبط بمدينة قطيسفون الساسانية.
+كانت قطيسفون عاصمة مهمة للإمبراطورية الساسانية.
+يمثل الإيوان نموذجاً بارزاً للعمارة الضخمة.
+يشتهر بقوسه الكبير وارتفاعه اللافت.
+استعمل البناؤون الطابوق في تشييد البناء.
+يعكس الإيوان معرفة هندسية متقدمة.
+يمثل القوس أحد أبرز عناصره المعمارية.
+كان المبنى جزءاً من فضاء احتفالي ورسمي.
+ارتبط بالسلطة الملكية الساسانية.
+استقبل المكان مناسبات ومراسم مهمة.
+تظهر في البناء مهارة تنظيم الكتل المعمارية.
+يمثل الطابوق مادة أساسية في شكله.
+تأثر تصميمه بالبيئة المعمارية لبلاد الرافدين.
+أصبح الإيوان رمزاً معمارياً معروفاً.
+تحدث عنه مؤرخون ورحالة عبر القرون.
+تعرض المبنى لعوامل طبيعية وتاريخية.
+تأثرت أجزاء منه بالتقادم والتلف.
+بقي القوس الكبير أبرز عناصره الباقية.
+يمثل الموقع شاهداً على تاريخ المدائن.
+كانت المنطقة مركزاً سياسياً مهماً قديماً.
+تعكس آثارها التفاعل بين حضارات المنطقة.
+يظهر في الإيوان تطور تقنيات البناء.
+يساعد الموقع على دراسة العمارة الساسانية.
+كما يوضح أهمية العراق في تاريخ العمارة.
+يعد من أبرز المعالم التاريخية قرب بغداد.
+يحتاج الموقع إلى صيانة وحماية مستمرة.
+يمثل جزءاً مهماً من التراث العراقي.
+ويستحق أن يبقى محفوظاً للأجيال القادمة.`,
+descEn:`Taq Kasra is one of Iraq's best-known Sasanian monuments.
+It is located at Al-Mada'in south of Baghdad.
+It is also known as the Arch of Ctesiphon.
+The structure was part of an ancient royal complex.
+It was associated with the Sasanian city of Ctesiphon.
+Ctesiphon was an important imperial capital.
+The iwan is a major example of monumental architecture.
+It is famous for its enormous vaulted arch.
+Builders used brick in its construction.
+The structure reflects advanced engineering knowledge.
+The arch is its most distinctive architectural feature.
+The building formed part of a formal royal space.
+It was connected with Sasanian royal authority.
+The complex hosted important ceremonies.
+Its design demonstrates skill in organising large structures.
+Brick was a fundamental building material.
+Its design reflects the architectural environment of Mesopotamia.
+The iwan became a recognised architectural symbol.
+Historians and travellers described it over many centuries.
+The monument has faced natural and historical damage.
+Parts of the structure have deteriorated over time.
+The great arch remains its most prominent surviving feature.
+The site is an important witness to the history of Ctesiphon.
+The region was once a major political centre.
+Its remains reflect interaction between regional cultures.
+The iwan demonstrates developments in building technology.
+The site helps scholars study Sasanian architecture.
+It also illustrates Iraq's role in architectural history.
+It is a major historic landmark near Baghdad.
+The monument requires continued conservation.
+It forms an important part of Iraqi heritage.
+It deserves protection for future generations.`
+}
 ];
 
-let current=null,english=false;
+const artifacts = [
+{
+id:1,
+ar:"قيثارة أور",
+en:"Lyre of Ur",
+periodAr:"الحضارة السومرية",
+periodEn:"Sumerian Civilization",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Queen%27s_Lyre_Ur.jpg",
+descAr:`تعد قيثارة أور من أشهر الآلات الموسيقية المكتشفة في العراق.
+عثر عليها في المقبرة الملكية بمدينة أور.
+ترجع إلى الألفية الثالثة قبل الميلاد.
+صنعت أجزاء منها من الخشب.
+زُينت بعض أجزائها بالذهب والفضة والصدف.
+تحمل واجهتها زخارف فنية دقيقة.
+تظهر عليها صور حيوانات ومشاهد رمزية.
+تعكس القيثارة تطور الموسيقى في المجتمع السومري.
+تدل على وجود حرفيين يمتلكون مهارات عالية.
+كما تكشف عن مكانة الموسيقى في الطقوس والمناسبات.
+تمثل القيثارة شاهداً مهماً على الفن السومري.
+وتعد من أبرز المكتشفات الأثرية في أور.`,
+descEn:`The Lyre of Ur is one of the best-known musical instruments discovered in Iraq.
+It was found in the Royal Cemetery at Ur.
+It dates to the third millennium BCE.
+Parts of the instrument were made of wood.
+Some sections were decorated with gold, silver and shell.
+Its front carries carefully crafted decoration.
+Animal figures and symbolic scenes appear on it.
+The lyre reflects the development of Sumerian music.
+It demonstrates the skill of ancient craftspeople.
+It also reveals the importance of music in ceremonies.
+The instrument is important evidence of Sumerian art.
+It is one of the most famous discoveries from Ur.`
+},
+{
+id:2,
+ar:"الأختام الأسطوانية",
+en:"Cylinder Seals",
+periodAr:"حضارات بلاد الرافدين",
+periodEn:"Mesopotamian Civilizations",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Mesopotamian_cylinder_seal.jpg",
+descAr:`الأختام الأسطوانية من الابتكارات المهمة في بلاد الرافدين.
+كانت تصنع غالباً من الحجر.
+تنقش على سطحها صور ورموز دقيقة.
+كان الختم يمرر فوق الطين الرطب.
+تترك حركته شريطاً متصلاً من النقوش.
+استعملت الأختام لإثبات الهوية والملكية.
+كما استخدمت في المعاملات التجارية والإدارية.
+حملت بعض الأختام أسماء أصحابها.
+وصورت أختام أخرى مشاهد دينية وأساطير.
+تعكس النقوش المعتقدات والحياة اليومية.
+تساعد الأختام الباحثين على دراسة الفن القديم.
+كما تكشف عن تطور الإدارة والتوثيق.
+وتعد من أهم شواهد الحضارة الرافدينية.`,
+descEn:`Cylinder seals were an important invention in Mesopotamia.
+They were commonly made from stone.
+Their surfaces carried carefully carved images and symbols.
+A seal was rolled across soft clay.
+The movement created a continuous band of impressions.
+Seals were used to establish identity and ownership.
+They also served administrative and commercial purposes.
+Some seals carried the names of their owners.
+Others depicted religious scenes and myths.
+Their images reflect beliefs and daily life.
+They help researchers study ancient art.
+They also reveal developments in administration and record keeping.
+Cylinder seals are important evidence of Mesopotamian civilisation.`
+},
+{
+id:3,
+ar:"الألواح المسمارية",
+en:"Cuneiform Tablets",
+periodAr:"حضارات بلاد الرافدين",
+periodEn:"Mesopotamian Civilizations",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Cuneiform_tablet.jpg",
+descAr:`الألواح المسمارية من أهم مصادر التاريخ القديم.
+صنعت غالباً من الطين.
+كان الكاتب يستخدم أداة مدببة للكتابة.
+تتشكل العلامات على هيئة مسامير صغيرة.
+ظهرت الكتابة المسمارية في جنوب بلاد الرافدين.
+استعملها السومريون في تسجيل المعلومات.
+ثم انتقلت إلى شعوب ولغات أخرى.
+سجلت الألواح الحسابات والمعاملات.
+كما حفظت الرسائل والقصص والأساطير.
+دونت عليها نصوص دينية وقانونية.
+ساعدت الألواح على تنظيم شؤون المدن.
+كانت وسيلة لحفظ المعرفة ونقلها.
+ومن خلالها عرف الباحثون تفاصيل الحياة القديمة.
+تمثل الألواح ذاكرة مكتوبة للحضارة العراقية.`,
+descEn:`Cuneiform tablets are among the most important sources for ancient history.
+They were commonly made of clay.
+A scribe used a shaped stylus to write.
+The marks formed small wedge-like impressions.
+Cuneiform writing emerged in southern Mesopotamia.
+The Sumerians used it to record information.
+It was later adopted by other peoples and languages.
+Tablets recorded accounts and transactions.
+They also preserved letters, stories and myths.
+Religious and legal texts were written on them.
+The tablets helped organise city life.
+They provided a way to preserve and transmit knowledge.
+They reveal details of ancient daily life.
+They are a written memory of Iraqi civilisation.`
+},
+{
+id:4,
+ar:"أسد بابل",
+en:"Lion of Babylon",
+periodAr:"العصر البابلي الحديث",
+periodEn:"Neo-Babylonian Period",
+img:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_of_Babylon.jpg",
+descAr:`أسد بابل من أشهر الرموز الأثرية في العراق.
+يقع التمثال ضمن آثار مدينة بابل.
+يمثل أسداً يطأ جسماً بشرياً.
+نحت العمل من الحجر.
+ارتبط الأسد في الفن البابلي بالقوة والهيبة.
+ظهرت الأسود في زخارف بوابات المدينة.
+كما ارتبطت برموز دينية وسياسية.
+يعكس التمثال أسلوب الفن في بابل.
+ويكشف عن مهارة النحاتين القدماء.
+أصبح الأسد رمزاً معروفاً للمدينة.
+يمثل جزءاً مهماً من الذاكرة الأثرية لبابل.
+ويجسد حضور الرموز الحيوانية في الفن الرافديني.`,
+descEn:`The Lion of Babylon is one of Iraq's best-known archaeological symbols.
+The sculpture is located among the remains of Babylon.
+It depicts a lion standing over a human figure.
+The work was carved from stone.
+In Babylonian art, the lion symbolised power and authority.
+Lions also appeared in the city's gate decoration.
+They were connected with religious and political symbolism.
+The sculpture reflects Babylonian artistic traditions.
+It demonstrates the skill of ancient sculptors.
+The lion became a recognised symbol of the city.
+It is an important part of Babylon's archaeological memory.
+It illustrates the use of animal symbols in Mesopotamian art.`
+}
+];
 
-const copy={
-ar:{
+const copy = {
+ar: {
 heroTitle:"من أرض الحضارات، إلى ذاكرة العالم.",
 heroText:"اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.",
 heroButton:"اكتشف المعالم",
 placesTitle:"المعالم التاريخية",
 placesSub:"رحلة بين صفحات التاريخ العراقي.",
+artifactsTitle:"القطع الأثرية",
+artifactsSub:"مقتنيات وشواهد مادية تكشف جوانب من حياة سكان بلاد الرافدين.",
 aboutTitle:"اكتشف حضارة العراق",
 search:"ابحث عن معلم تاريخي...",
 feature1Title:"المرشد الصوتي",
@@ -126,18 +1127,20 @@ stop:"إيقاف الصوت",
 footerTitle:"IRAQ HERITAGE · متحف العراق الرقمي",
 footerTagline:"من أرض الحضارات، إلى ذاكرة العالم.",
 explore:"اكتشف التفاصيل",
-empty:"لم نعثر على معلم بهذا الاسم.",
+empty:"لم نعثر على نتيجة بهذا الاسم.",
 period:"الحضارة:",
 date:"الفترة التاريخية:",
 location:"الموقع:",
-note:"محتوى تعريفي أولي، ويحتاج إلى توثيق تفصيلي بمصادر أثرية متخصصة."
+note:"محتوى تعريفي. يوصى بالرجوع إلى المصادر الأثرية المتخصصة للتوثيق التفصيلي."
 },
-en:{
+en: {
 heroTitle:"From the Land of Civilizations to the Memory of the World.",
 heroText:"Explore Iraq's rich history through its civilizations and archaeological landmarks in a digital experience that brings knowledge and technology together.",
 heroButton:"Explore Landmarks",
 placesTitle:"Historical Landmarks",
 placesSub:"A journey through the pages of Iraqi history.",
+artifactsTitle:"Archaeological Artifacts",
+artifactsSub:"Objects and material evidence revealing life in ancient Mesopotamia.",
 aboutTitle:"Discover the Civilization of Iraq",
 search:"Search historical landmarks...",
 feature1Title:"Audio Guide",
@@ -152,108 +1155,191 @@ stop:"Stop Audio",
 footerTitle:"IRAQ HERITAGE · The Digital Museum of Iraq",
 footerTagline:"From the Land of Civilizations to the Memory of the World.",
 explore:"Explore Details",
-empty:"No landmark found with that name.",
+empty:"No results found.",
 period:"Civilization:",
 date:"Historical Period:",
 location:"Location:",
-note:"Introductory content. Further details should be verified with specialized archaeological sources."
+note:"Introductory content. Consult specialised archaeological sources for detailed verification."
 }
 };
 
-function renderSites(){
- const q=document.getElementById('search').value.trim().toLocaleLowerCase();
- const filtered=sites.filter(s=>[s.ar,s.en,s.periodAr,s.periodEn,s.locationAr,s.locationEn].join(" ").toLocaleLowerCase().includes(q));
- const t=english?copy.en:copy.ar;
+let english = false;
+let current = null;
+let currentType = "site";
 
- document.getElementById('sites').innerHTML=filtered.map(s=>`
- <article class="site">
- <img src="${s.img}" alt="${english?s.en:s.ar}" loading="lazy">
- <div class="site-content">
- <h3>${english?s.en:s.ar}</h3>
- <p>${english?s.periodEn+" · "+s.locationEn:s.periodAr+" · "+s.locationAr}</p>
- <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
- </div></article>`).join('')||`<p class="empty">${t.empty}</p>`;
+function renderSites() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+
+  const filtered = sites.filter(s =>
+    [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
+      .join(" ").toLowerCase().includes(q)
+  );
+
+  const t = english ? copy.en : copy.ar;
+
+  document.getElementById('sites').innerHTML = filtered.map(s => `
+    <article class="site">
+      <img src="${s.img}" alt="${english ? s.en : s.ar}" loading="lazy"
+        onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=IRAQ+HERITAGE'">
+      <div class="site-content">
+        <h3>${english ? s.en : s.ar}</h3>
+        <p>${english ? s.periodEn : s.periodAr}</p>
+        <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+      </div>
+    </article>
+  `).join('') || `<p class="empty">${t.empty}</p>`;
 }
 
-function openSite(id){
- current=sites.find(s=>s.id===id);
- const t=english?copy.en:copy.ar;
+function renderArtifacts() {
+  const t = english ? copy.en : copy.ar;
 
- document.getElementById('details').innerHTML=`
- <h2>${english?current.en:current.ar}</h2>
- <p><b>${t.period}</b> ${english?current.periodEn:current.periodAr}</p>
- <p><b>${t.date}</b> ${english?current.yearsEn:current.yearsAr}</p>
- <p>${english?current.descEn:current.descAr}</p>
- <p><b>${t.location}</b> ${english?current.locationEn:current.locationAr}</p>
- <p><small>${t.note}</small></p>`;
-
- document.getElementById('modal').style.display='flex';
+  document.getElementById('artifactsGrid').innerHTML = artifacts.map(a => `
+    <article class="artifact">
+      <img src="${a.img}" alt="${english ? a.en : a.ar}" loading="lazy"
+        onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=ARTIFACT'">
+      <div class="artifact-content">
+        <h3>${english ? a.en : a.ar}</h3>
+        <p>${english ? a.periodEn : a.periodAr}</p>
+        <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
+      </div>
+    </article>
+  `).join('');
 }
 
-function closeModal(){
- stopSpeech();
- document.getElementById('modal').style.display='none';
+function showDetails(item, type) {
+  current = item;
+  currentType = type;
+
+  const t = english ? copy.en : copy.ar;
+  const title = english ? item.en : item.ar;
+  const period = english ? item.periodEn : item.periodAr;
+  const description = english ? item.descEn : item.descAr;
+  const location = item.locationAr
+    ? (english ? item.locationEn : item.locationAr)
+    : "";
+
+  const paragraphs = description.split('\n')
+    .map(p => `<p>${p}</p>`)
+    .join('');
+
+  document.getElementById('details').innerHTML = `
+    <div class="detail-layout">
+      <img class="detail-image"
+        src="${item.img}"
+        alt="${title}"
+        onerror="this.src='https://placehold.co/800x700/171b21/d6ad58?text=IRAQ+HERITAGE'">
+
+      <div class="detail-text">
+        <h2>${title}</h2>
+        <p class="info"><b>${t.period}</b> ${period}</p>
+        ${item.yearsAr ? `<p class="info"><b>${t.date}</b> ${english ? item.yearsEn : item.yearsAr}</p>` : ""}
+        ${paragraphs}
+        ${location ? `<p class="info"><b>${t.location}</b> ${location}</p>` : ""}
+        <p class="note">${t.note}</p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
 }
 
-function stopSpeech(){
- if('speechSynthesis' in window)speechSynthesis.cancel();
+function openSite(id) {
+  const item = sites.find(s => s.id === id);
+  if (item) showDetails(item, "site");
 }
 
-function speakSite(){
- if(!current||!('speechSynthesis' in window))return;
-
- stopSpeech();
-
- const textToRead=english
- ?`${current.en}. ${current.periodEn}. ${current.yearsEn}. ${current.descEn}. ${current.locationEn}.`
- :`${current.ar}. ${current.periodAr}. ${current.yearsAr}. ${current.descAr}. ${current.locationAr}.`;
-
- const msg=new SpeechSynthesisUtterance(textToRead);
- msg.lang=english?'en-US':'ar-IQ';
- msg.rate=.9;
- speechSynthesis.speak(msg);
+function openArtifact(id) {
+  const item = artifacts.find(a => a.id === id);
+  if (item) showDetails(item, "artifact");
 }
 
-function toggleLang(){
- english=!english;
- const t=english?copy.en:copy.ar;
-
- document.documentElement.lang=english?'en':'ar';
- document.documentElement.dir=english?'ltr':'rtl';
-
- const translations={
- heroTitle:'heroTitle',
- heroText:'heroText',
- heroButton:'heroButton',
- placesTitle:'placesTitle',
- placesSub:'placesSub',
- aboutTitle:'aboutTitle',
- closeButton:'close',
- listenButton:'listen',
- stopButton:'stop',
- footerTitle:'footerTitle',
- footerTagline:'footerTagline'
-};
-
-Object.entries(translations).forEach(([id,key])=>{
- document.getElementById(id).textContent=t[key];
-}); 
-
-
- document.getElementById('search').placeholder=t.search;
-
- document.querySelectorAll('[data-i18n]').forEach(el=>{
- el.textContent=t[el.dataset.i18n];
- });
-
- renderSites();
-
- if(current&&document.getElementById('modal').style.display==='flex'){
- openSite(current.id);
- }
+function closeModal() {
+  stopSpeech();
+  document.getElementById('modal').style.display = 'none';
+  document.body.style.overflow = '';
 }
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakCurrent() {
+  if (!current || !('speechSynthesis' in window)) return;
+
+  stopSpeech();
+
+  const title = english ? current.en : current.ar;
+  const period = english ? current.periodEn : current.periodAr;
+  const description = english ? current.descEn : current.descAr;
+
+  const message = new SpeechSynthesisUtterance(
+    `${title}. ${period}. ${description.replace(/\n/g, '. ')}`
+  );
+
+  message.lang = english ? 'en-US' : 'ar-IQ';
+  message.rate = 0.88;
+  message.pitch = 1;
+
+  window.speechSynthesis.speak(message);
+}
+
+function toggleLang() {
+  english = !english;
+
+  const t = english ? copy.en : copy.ar;
+
+  document.documentElement.lang = english ? 'en' : 'ar';
+  document.documentElement.dir = english ? 'ltr' : 'rtl';
+
+  const translations = {
+    heroTitle: 'heroTitle',
+    heroText: 'heroText',
+    heroButton: 'heroButton',
+    placesTitle: 'placesTitle',
+    placesSub: 'placesSub',
+    artifactsTitle: 'artifactsTitle',
+    artifactsSub: 'artifactsSub',
+    aboutTitle: 'aboutTitle',
+    closeButton: 'close',
+    listenButton: 'listen',
+    stopButton: 'stop',
+    footerTitle: 'footerTitle',
+    footerTagline: 'footerTagline'
+  };
+
+  Object.entries(translations).forEach(([id, key]) => {
+    document.getElementById(id).textContent = t[key];
+  });
+
+  document.getElementById('search').placeholder = t.search;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t[el.dataset.i18n];
+  });
+
+  stopSpeech();
+  renderSites();
+  renderArtifacts();
+
+  if (current && document.getElementById('modal').style.display === 'flex') {
+    showDetails(current, currentType);
+  }
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
 
 renderSites();
+renderArtifacts();
 </script>
+
 </body>
 </html>
