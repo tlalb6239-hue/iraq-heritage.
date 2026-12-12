@@ -443,6 +443,44 @@ footer {
   </div>
 </section>
 
+<section id="heritage-map" style="padding:30px 5%;text-align:center">
+  <h2 class="heading">الخريطة الأثرية للعراق</h2>
+  <p class="sub">اكتشف مواقع الحضارات والمعالم التاريخية على الخريطة.</p>
+  <div id="iraqHeritageMap" style="width:100%;height:420px;border-radius:16px;border:1px solid #b89548;z-index:1"></div>
+</section>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  const mapElement = document.getElementById('iraqHeritageMap');
+  if (!mapElement || mapElement.dataset.ready) return;
+  mapElement.dataset.ready = 'true';
+
+  const map = L.map('iraqHeritageMap').setView([33.2, 43.7], 6);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  const places = [
+    ['بابل',32.54,44.42,'مدينة بابل الأثرية'],
+    ['أور',30.96,46.10,'مدينة أور السومرية'],
+    ['نينوى',36.36,43.15,'آثار مدينة نينوى'],
+    ['الحضر',35.59,42.72,'مدينة الحضر الأثرية'],
+    ['قلعة أربيل',36.19,44.01,'قلعة أربيل التاريخية'],
+    ['سامراء',34.20,43.87,'مدينة سامراء الأثرية'],
+    ['طاق كسرى',33.09,44.58,'إيوان المدائن التاريخي']
+  ];
+
+  places.forEach(function(place){
+    L.marker([place[1],place[2]])
+      .addTo(map)
+      .bindPopup('<b>'+place[0]+'</b><br>'+place[3]);
+  });
+})();
+</script>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-box">
     <button class="close" id="closeButton" onclick="closeModal()">إغلاق ✕</button>
