@@ -1,40 +1,30 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> 
+<head>
 <meta charset="UTF-8">
- <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
- <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IRAQ HERITAGE | متحف العراق الرقمي</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:ZAIN;src:url('./ZAIN-400.ttf')}
-:root{--gold:#d6ad58;--bg:#090b0e;--panel:#171b21}
+:root{--gold:#d6ad58;--bg:#090b0e;--panel:#171b21;--muted:#b9b6ae}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f1e8;font-family:'IBM Plex Sans Arabic',sans-serif} 
- .logo,
-.hero h1,
-.heading,
-.site h3,
-.feature h3,
-.modal-box h2 {
-  font-family: ZAIN, Arial, sans-serif;
-}
-html[lang="en"] body,
-html[lang="en"] body * {
-  font-family: 'Manrope', sans-serif;
-}
-header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #493a20}
-.logo{color:var(--gold);font-size:24px;font-weight:bold}
+body{margin:0;background:var(--bg);color:#f5f1e8;font-family:'IBM Plex Sans Arabic',sans-serif}
+.logo,.hero h1,.heading,.site h3,.feature h3,.modal-box h2{font-family:ZAIN,'IBM Plex Sans Arabic',sans-serif}
+html[lang="en"] body,html[lang="en"] body *{font-family:'Manrope',sans-serif}
+html[lang="en"] .logo,html[lang="en"] .hero h1,html[lang="en"] .heading,html[lang="en"] .site h3,html[lang="en"] .feature h3,html[lang="en"] .modal-box h2{font-family:'Playfair Display',serif}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #493a20;gap:16px}
+.logo{color:var(--gold);font-size:24px;font-weight:bold;letter-spacing:1px}
 button,input{font:inherit}
 button{cursor:pointer}
 .lang,.btn{padding:10px 17px;border:1px solid var(--gold);border-radius:8px;background:transparent;color:var(--gold)}
 .hero{padding:85px 8%;min-height:390px;background:linear-gradient(90deg,#080a0eee,#080a0e88),url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1600&q=85') center/cover}
 .hero h1{font-size:clamp(34px,6vw,60px);color:var(--gold);margin:15px 0}
-.hero p{font-size:19px;line-height:2;max-width:650px}
+.hero p{font-size:19px;line-height:2;max-width:700px}
 .action{background:var(--gold);color:#17130b;border:0;border-radius:8px;padding:12px 22px}
 section{padding:45px 7%}
 .heading{color:var(--gold);font-size:29px}
-.sub{color:#aaa}
+.sub{color:var(--muted)}
 input{width:100%;padding:13px;border-radius:8px;border:1px solid #555;background:var(--panel);color:white;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .site,.feature{background:var(--panel);border:1px solid #393126;border-radius:13px;overflow:hidden}
@@ -42,24 +32,27 @@ input{width:100%;padding:13px;border-radius:8px;border:1px solid #555;background
 .site-content{padding:18px}
 .site h3,.feature h3{color:var(--gold)}
 .site p,.feature p{color:#ccc;line-height:1.9}
+.feature{padding:20px}
 .modal{display:none;position:fixed;inset:0;background:#000e;z-index:10;align-items:center;justify-content:center;padding:15px}
 .modal-box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:24px;max-width:650px;width:100%;max-height:90vh;overflow:auto}
 .modal-box h2{color:var(--gold)}
-.close{float:left;color:#fff;background:#333;border:0;padding:8px 13px;border-radius:6px}
-footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333}
+.close{float:inline-start;color:#fff;background:#333;border:0;padding:8px 13px;border-radius:6px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333;line-height:2}
+.empty{color:#ddd;padding:15px}
 @media(max-width:600px){header{padding:14px 5%}section{padding:35px 5%}.hero{padding:55px 6%}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">IRAQ HERITAGE</div>
-<button class="lang" onclick="toggleLang()">English / العربية</button>
+<button class="lang" id="languageButton" onclick="toggleLang()">English / العربية</button>
 </header>
 
 <div class="hero">
 <h1 id="heroTitle">من أرض الحضارات، إلى ذاكرة العالم.</h1>
 <p id="heroText">اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.</p>
-<button class="action" onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">اكتشف المعالم</button>
+<button class="action" id="heroButton" onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})">اكتشف المعالم</button>
 </div>
 
 <section id="places">
@@ -72,76 +65,171 @@ footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333}
 <section>
 <h2 class="heading" id="aboutTitle">اكتشف حضارة العراق</h2>
 <div class="grid">
-<div class="feature"><h3>المرشد الصوتي</h3><p>استمع إلى معلومات تاريخية عن المعالم باللغة العربية أو الإنجليزية.</p></div>
-<div class="feature"><h3>رحلة عبر الزمن</h3><p>تعرف على المدن والحضارات القديمة وإرثها التاريخي.</p></div>
-<div class="feature"><h3>المتحف الرقمي</h3><p>اكتشف القطع الأثرية والشخصيات التي صنعت تاريخ العراق.</p></div>
+<div class="feature"><h3 data-i18n="feature1Title">المرشد الصوتي</h3><p data-i18n="feature1Text">استمع إلى معلومات تاريخية عن المعالم باللغة العربية أو الإنجليزية.</p></div>
+<div class="feature"><h3 data-i18n="feature2Title">رحلة عبر الزمن</h3><p data-i18n="feature2Text">تعرف على المدن والحضارات القديمة وإرثها التاريخي.</p></div>
+<div class="feature"><h3 data-i18n="feature3Title">المتحف الرقمي</h3><p data-i18n="feature3Text">اكتشف القطع الأثرية والشخصيات التي صنعت تاريخ العراق.</p></div>
 </div>
 </section>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true">
 <div class="modal-box">
-<button class="close" onclick="closeModal()">إغلاق ✕</button>
+<button class="close" id="closeButton" onclick="closeModal()">إغلاق ✕</button>
 <div id="details"></div>
-<button class="action" onclick="speakSite()">▶ استمع إلى المرشد الصوتي</button>
-<button class="btn" onclick="speechSynthesis.cancel()">إيقاف الصوت</button>
+<div class="modal-actions">
+<button class="action" id="listenButton" onclick="speakSite()">▶ استمع إلى المرشد الصوتي</button>
+<button class="btn" id="stopButton" onclick="stopSpeech()">إيقاف الصوت</button>
+</div>
 </div>
 </div>
 
-<footer>IRAQ HERITAGE · متحف العراق الرقمي<br>من أرض الحضارات، إلى ذاكرة العالم.</footer>
+<footer><span id="footerTitle">IRAQ HERITAGE · متحف العراق الرقمي</span><br><span id="footerTagline">من أرض الحضارات، إلى ذاكرة العالم.</span></footer>
 
 <script>
 const sites=[
-{id:1,ar:"بابل",en:"Babylon",period:"الحضارة البابلية",years:"مدينة ازدهرت خصوصاً في الألفية الثانية والأولى قبل الميلاد",desc:"كانت بابل من أبرز مدن بلاد الرافدين، واشتهرت بمكانتها السياسية والثقافية وبقايا أسوارها ومعالمها الأثرية. ارتبط اسمها بالملك نبوخذ نصر الثاني.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",location:"محافظة بابل"},
-{id:2,ar:"مدينة أور",en:"Ur",period:"الحضارة السومرية",years:"ازدهرت خلال الألفية الثالثة قبل الميلاد",desc:"مدينة سومرية قديمة، تشتهر بالزقورة العظيمة والمقابر الملكية، وتعد من أهم المراكز الدينية والسياسية في جنوب بلاد الرافدين.",img:"https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=800",location:"محافظة ذي قار"},
-{id:3,ar:"نينوى",en:"Nineveh",period:"الحضارة الآشورية",years:"بلغت أوجها في القرن السابع قبل الميلاد",desc:"كانت نينوى عاصمة آشورية بارزة، واحتضنت قصوراً ومنحوتات ومكتبة آشور بانيبال الشهيرة التي حفظت آلاف النصوص المسمارية.",img:"https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800",location:"محافظة نينوى"},
-{id:4,ar:"الحضر",en:"Hatra",period:"مملكة الحضر",years:"ازدهرت في القرون الأولى للميلاد",desc:"مدينة أثرية محصنة ومركز مهم في شمال بلاد الرافدين، وتمتاز بمعابدها التي تمزج تأثيرات معمارية متعددة.",img:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800",location:"محافظة نينوى"},
-{id:5,ar:"قلعة أربيل",en:"Erbil Citadel",period:"تاريخ حضري متواصل",years:"من أقدم المستوطنات المأهولة باستمرار",desc:"تقع على تل أثري مرتفع في قلب أربيل، وتحكي طبقاتها المعمارية قصة استيطان بشري طويل في المنطقة.",img:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800",location:"محافظة أربيل"},
-{id:6,ar:"سامراء",en:"Samarra",period:"العصر العباسي",years:"تأسست عاصمة عباسية في القرن التاسع الميلادي",desc:"اشتهرت سامراء بتخطيطها الحضري الكبير وبالجامع الكبير ومئذنته الملوية، وهي من أبرز شواهد العمارة العباسية.",img:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=800",location:"محافظة صلاح الدين"},
-{id:7,ar:"طاق كسرى",en:"Taq Kasra",period:"العصر الساساني",years:"يرجع إلى العصر الساساني",desc:"إيوان مدائن كسرى من أشهر الشواهد المعمارية الساسانية، ويتميز بقوسه الضخم الذي يمثل إنجازاً معمارياً بارزاً.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",location:"المدائن، محافظة بغداد"}
+{id:1,ar:"بابل",en:"Babylon",periodAr:"الحضارة البابلية",periodEn:"Babylonian Civilization",yearsAr:"مدينة ازدهرت خصوصاً في الألفية الثانية والأولى قبل الميلاد",yearsEn:"A city that flourished especially during the second and first millennia BCE.",descAr:"كانت بابل من أبرز مدن بلاد الرافدين، واشتهرت بمكانتها السياسية والثقافية وبقايا أسوارها ومعالمها الأثرية. ارتبط اسمها بالملك نبوخذ نصر الثاني.",descEn:"Babylon was one of the most prominent cities of Mesopotamia. It was renowned for its political and cultural importance, its city walls and archaeological remains, and its association with King Nebuchadnezzar II.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",locationAr:"محافظة بابل",locationEn:"Babylon Governorate"},
+{id:2,ar:"مدينة أور",en:"Ur",periodAr:"الحضارة السومرية",periodEn:"Sumerian Civilization",yearsAr:"ازدهرت خلال الألفية الثالثة قبل الميلاد",yearsEn:"Flourished during the third millennium BCE.",descAr:"مدينة سومرية قديمة، تشتهر بالزقورة العظيمة والمقابر الملكية، وتعد من أهم المراكز الدينية والسياسية في جنوب بلاد الرافدين.",descEn:"An ancient Sumerian city famous for its Great Ziggurat and Royal Cemetery. It was one of the major religious and political centres of southern Mesopotamia.",img:"https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=800",locationAr:"محافظة ذي قار",locationEn:"Dhi Qar Governorate"},
+{id:3,ar:"نينوى",en:"Nineveh",periodAr:"الحضارة الآشورية",periodEn:"Assyrian Civilization",yearsAr:"بلغت أوجها في القرن السابع قبل الميلاد",yearsEn:"Reached its height in the seventh century BCE.",descAr:"كانت نينوى عاصمة آشورية بارزة، واحتضنت قصوراً ومنحوتات ومكتبة آشور بانيبال الشهيرة التي حفظت آلاف النصوص المسمارية.",descEn:"Nineveh was a major Assyrian capital, home to palaces, sculptures and the famous Library of Ashurbanipal, which preserved thousands of cuneiform texts.",img:"https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800",locationAr:"محافظة نينوى",locationEn:"Nineveh Governorate"},
+{id:4,ar:"الحضر",en:"الحضر (Hatra)",periodAr:"مملكة الحضر",periodEn:"Kingdom of Hatra",yearsAr:"ازدهرت في القرون الأولى للميلاد",yearsEn:"Flourished during the early centuries CE.",descAr:"مدينة أثرية محصنة ومركز مهم في شمال بلاد الرافدين، وتمتاز بمعابدها التي تمزج تأثيرات معمارية متعددة.",descEn:"A fortified ancient city and an important centre in northern Mesopotamia, known for temples that combine several architectural influences.",img:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800",locationAr:"محافظة نينوى",locationEn:"Nineveh Governorate"},
+{id:5,ar:"قلعة أربيل",en:"Erbil Citadel",periodAr:"تاريخ حضري متواصل",periodEn:"A Long History of Urban Settlement",yearsAr:"من أقدم المستوطنات المأهولة باستمرار",yearsEn:"One of the world's oldest continuously inhabited settlements.",descAr:"تقع على تل أثري مرتفع في قلب أربيل، وتحكي طبقاتها المعمارية قصة استيطان بشري طويل في المنطقة.",descEn:"Located on an elevated archaeological mound in the heart of Erbil, its architectural layers tell the story of a long history of human settlement.",img:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800",locationAr:"محافظة أربيل",locationEn:"Erbil Governorate"},
+{id:6,ar:"سامراء",en:"Samarra",periodAr:"العصر العباسي",periodEn:"Abbasid Era",yearsAr:"تأسست عاصمة عباسية في القرن التاسع الميلادي",yearsEn:"Established as an Abbasid capital in the ninth century CE.",descAr:"اشتهرت سامراء بتخطيطها الحضري الكبير وبالجامع الكبير ومئذنته الملوية، وهي من أبرز شواهد العمارة العباسية.",descEn:"Samarra is renowned for its vast urban plan, the Great Mosque and its distinctive spiral minaret, among the finest examples of Abbasid architecture.",img:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=800",locationAr:"محافظة صلاح الدين",locationEn:"Saladin Governorate"},
+{id:7,ar:"طاق كسرى",en:"Taq Kasra",periodAr:"العصر الساساني",periodEn:"Sasanian Era",yearsAr:"يرجع إلى العصر الساساني",yearsEn:"Dates back to the Sasanian period.",descAr:"إيوان مدائن كسرى من أشهر الشواهد المعمارية الساسانية، ويتميز بقوسه الضخم الذي يمثل إنجازاً معمارياً بارزاً.",descEn:"The Arch of Ctesiphon is one of the best-known examples of Sasanian architecture, distinguished by its monumental vault and remarkable engineering.",img:"https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=800",locationAr:"المدائن، محافظة بغداد",locationEn:"Al-Mada'in, Baghdad Governorate"}
 ];
+
 let current=null,english=false;
+
+const copy={
+ar:{
+heroTitle:"من أرض الحضارات، إلى ذاكرة العالم.",
+heroText:"اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.",
+heroButton:"اكتشف المعالم",
+placesTitle:"المعالم التاريخية",
+placesSub:"رحلة بين صفحات التاريخ العراقي.",
+aboutTitle:"اكتشف حضارة العراق",
+search:"ابحث عن معلم تاريخي...",
+feature1Title:"المرشد الصوتي",
+feature1Text:"استمع إلى معلومات تاريخية عن المعالم باللغة العربية أو الإنجليزية.",
+feature2Title:"رحلة عبر الزمن",
+feature2Text:"تعرف على المدن والحضارات القديمة وإرثها التاريخي.",
+feature3Title:"المتحف الرقمي",
+feature3Text:"اكتشف القطع الأثرية والشخصيات التي صنعت تاريخ العراق.",
+close:"إغلاق ✕",
+listen:"▶ استمع إلى المرشد الصوتي",
+stop:"إيقاف الصوت",
+footerTitle:"IRAQ HERITAGE · متحف العراق الرقمي",
+footerTagline:"من أرض الحضارات، إلى ذاكرة العالم.",
+explore:"اكتشف التفاصيل",
+empty:"لم نعثر على معلم بهذا الاسم.",
+period:"الحضارة:",
+date:"الفترة التاريخية:",
+location:"الموقع:",
+note:"محتوى تعريفي أولي، ويحتاج إلى توثيق تفصيلي بمصادر أثرية متخصصة."
+},
+en:{
+heroTitle:"From the Land of Civilizations to the Memory of the World.",
+heroText:"Explore Iraq's rich history through its civilizations and archaeological landmarks in a digital experience that brings knowledge and technology together.",
+heroButton:"Explore Landmarks",
+placesTitle:"Historical Landmarks",
+placesSub:"A journey through the pages of Iraqi history.",
+aboutTitle:"Discover the Civilization of Iraq",
+search:"Search historical landmarks...",
+feature1Title:"Audio Guide",
+feature1Text:"Listen to historical information about landmarks in Arabic or English.",
+feature2Title:"Journey Through Time",
+feature2Text:"Discover ancient cities, civilizations and their historical legacy.",
+feature3Title:"The Digital Museum",
+feature3Text:"Explore the artifacts and historical figures that shaped Iraq's past.",
+close:"Close ✕",
+listen:"▶ Listen to the Audio Guide",
+stop:"Stop Audio",
+footerTitle:"IRAQ HERITAGE · The Digital Museum of Iraq",
+footerTagline:"From the Land of Civilizations to the Memory of the World.",
+explore:"Explore Details",
+empty:"No landmark found with that name.",
+period:"Civilization:",
+date:"Historical Period:",
+location:"Location:",
+note:"Introductory content. Further details should be verified with specialized archaeological sources."
+}
+};
+
 function renderSites(){
-const q=document.getElementById('search').value.trim().toLowerCase();
-const filtered=sites.filter(s=>(s.ar+" "+s.en+" "+s.period).toLowerCase().includes(q));
-document.getElementById('sites').innerHTML=filtered.map(s=>`
-<article class="site">
-<img src="${s.img}" alt="${s.ar}" loading="lazy">
-<div class="site-content">
-<h3>${english?s.en:s.ar}</h3>
-<p>${english?s.period:s.period+" · "+s.location}</p>
-<button class="action" onclick="openSite(${s.id})">${english?"Explore":"اكتشف التفاصيل"}</button>
-</div></article>`).join('')||'<p>لم نعثر على معلم بهذا الاسم.</p>';
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase();
+ const filtered=sites.filter(s=>[s.ar,s.en,s.periodAr,s.periodEn,s.locationAr,s.locationEn].join(" ").toLocaleLowerCase().includes(q));
+ const t=english?copy.en:copy.ar;
+
+ document.getElementById('sites').innerHTML=filtered.map(s=>`
+ <article class="site">
+ <img src="${s.img}" alt="${english?s.en:s.ar}" loading="lazy">
+ <div class="site-content">
+ <h3>${english?s.en:s.ar}</h3>
+ <p>${english?s.periodEn+" · "+s.locationEn:s.periodAr+" · "+s.locationAr}</p>
+ <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+ </div></article>`).join('')||`<p class="empty">${t.empty}</p>`;
 }
+
 function openSite(id){
-current=sites.find(s=>s.id===id);
-document.getElementById('details').innerHTML=`
-<h2>${english?current.en:current.ar}</h2>
-<p><b>${english?"Period:":"الحضارة:"}</b> ${current.period}</p>
-<p><b>${english?"Date:":"الفترة التاريخية:"}</b> ${current.years}</p>
-<p>${current.desc}</p>
-<p><b>${english?"Location:":"الموقع:"}</b> ${current.location}</p>
-<p><small>محتوى تعريفي أولي، ويحتاج إلى توثيق تفصيلي بمصادر أثرية متخصصة.</small></p>`;
-document.getElementById('modal').style.display='flex';
+ current=sites.find(s=>s.id===id);
+ const t=english?copy.en:copy.ar;
+
+ document.getElementById('details').innerHTML=`
+ <h2>${english?current.en:current.ar}</h2>
+ <p><b>${t.period}</b> ${english?current.periodEn:current.periodAr}</p>
+ <p><b>${t.date}</b> ${english?current.yearsEn:current.yearsAr}</p>
+ <p>${english?current.descEn:current.descAr}</p>
+ <p><b>${t.location}</b> ${english?current.locationEn:current.locationAr}</p>
+ <p><small>${t.note}</small></p>`;
+
+ document.getElementById('modal').style.display='flex';
 }
-function closeModal(){speechSynthesis.cancel();document.getElementById('modal').style.display='none'}
+
+function closeModal(){
+ stopSpeech();
+ document.getElementById('modal').style.display='none';
+}
+
+function stopSpeech(){
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+}
+
 function speakSite(){
-if(!current)return;
-speechSynthesis.cancel();
-const msg=new SpeechSynthesisUtterance(current.ar+". "+current.desc);
-msg.lang='ar-IQ';msg.rate=.9;
-speechSynthesis.speak(msg);
+ if(!current||!('speechSynthesis' in window))return;
+
+ stopSpeech();
+
+ const textToRead=english
+ ?`${current.en}. ${current.periodEn}. ${current.yearsEn}. ${current.descEn}. ${current.locationEn}.`
+ :`${current.ar}. ${current.periodAr}. ${current.yearsAr}. ${current.descAr}. ${current.locationAr}.`;
+
+ const msg=new SpeechSynthesisUtterance(textToRead);
+ msg.lang=english?'en-US':'ar-IQ';
+ msg.rate=.9;
+ speechSynthesis.speak(msg);
 }
+
 function toggleLang(){
-english=!english;
-document.documentElement.lang=english?'en':'ar';
-document.documentElement.dir=english?'ltr':'rtl';
-document.getElementById('heroTitle').textContent=english?'From the land of civilizations, to the memory of the world.':'من أرض الحضارات، إلى ذاكرة العالم.';
-document.getElementById('heroText').textContent=english?'Explore the ancient history of Iraq through its civilizations and archaeological landmarks.':'اكتشف تاريخ العراق العريق وتجول بين حضاراته ومعالمه الأثرية في تجربة رقمية تجمع المعرفة والتكنولوجيا.';
-document.getElementById('placesTitle').textContent=english?'Historical landmarks':'المعالم التاريخية';
-document.getElementById('placesSub').textContent=english?'A journey through Iraqi history.':'رحلة بين صفحات التاريخ العراقي.';
-document.getElementById('search').placeholder=english?'Search historical landmarks...':'ابحث عن معلم تاريخي...';
-renderSites();
+ english=!english;
+ const t=english?copy.en:copy.ar;
+
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+
+ ['heroTitle','heroText','heroButton','placesTitle','placesSub','aboutTitle','closeButton','listenButton','stopButton','footerTitle','footerTagline'].forEach(id=>{
+ document.getElementById(id).textContent=t[id];
+ });
+
+ document.getElementById('search').placeholder=t.search;
+
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+ el.textContent=t[el.dataset.i18n];
+ });
+
+ renderSites();
+
+ if(current&&document.getElementById('modal').style.display==='flex'){
+ openSite(current.id);
+ }
 }
+
 renderSites();
 </script>
 </body>
