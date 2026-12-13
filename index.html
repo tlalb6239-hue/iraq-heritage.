@@ -1248,27 +1248,51 @@ let english = false;
 let current = null;
 let currentType = "site";
 
+
 function renderSites() {
   const q = document.getElementById('search').value.trim().toLowerCase();
-
-  const filtered = sites.filter(s =>
-    [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
-      .join(" ").toLowerCase().includes(q)
-  );
-
   const t = english ? copy.en : copy.ar;
 
-  document.getElementById('sites').innerHTML = filtered.map(s => `
-    <article class="site">
-      <img src="${s.img}" alt="${english ? s.en : s.ar}" loading="lazy"
-        onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=IRAQ+HERITAGE'">
-      <div class="site-content">
-        <h3>${english ? s.en : s.ar}</h3>
-        <p>${english ? s.periodEn : s.periodAr}</p>
-        <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
-      </div>
-    </article>
-  `).join('') || `<p class="empty">${t.empty}</p>`;
+  const siteResults = sites
+    .filter(s =>
+      [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
+        .join(" ").toLowerCase().includes(q)
+    )
+    .map(s => `
+      <article class="site">
+        <img src="${s.img}" alt="${english ? s.en : s.ar}" loading="lazy"
+          onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=IRAQ+HERITAGE'">
+        <div class="site-content">
+          <h3>${english ? s.en : s.ar}</h3>
+          <p>${english ? s.periodEn : s.periodAr}</p>
+          <small>${english ? 'Historical landmark' : 'معلم تاريخي'}</small>
+          <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+        </div>
+      </article>
+    `);
+
+  const artifactResults = artifacts
+    .filter(a =>
+      [a.ar, a.en, a.periodAr, a.periodEn]
+        .join(" ").toLowerCase().includes(q)
+    )
+    .map(a => `
+      <article class="artifact">
+        <img src="${a.img}" alt="${english ? a.en : a.ar}" loading="lazy"
+          onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=ARTIFACT'">
+        <div class="artifact-content">
+          <h3>${english ? a.en : a.ar}</h3>
+          <p>${english ? a.periodEn : a.periodAr}</p>
+          <small>${english ? 'Archaeological artifact' : 'قطعة أثرية'}</small>
+          <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
+        </div>
+      </article>
+    `);
+
+  const results = siteResults.concat(artifactResults);
+
+  document.getElementById('sites').innerHTML =
+    results.join('') || `<p class="empty">${t.empty}</p>`;
 }
 
 function renderArtifacts() {
