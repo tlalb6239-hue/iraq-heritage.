@@ -1397,7 +1397,16 @@ function showFavorites() {
           <h3>${english ? a.en : a.ar}</h3>
           <p>${english ? a.periodEn : a.periodAr}</p>
           <small>${english ? 'Archaeological artifact' : 'قطعة أثرية'}</small>
-          <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+  <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
+
+  <button
+    onclick="toggleArtifactFavorite(${a.id})"
+    style="background:none;border:none;font-size:25px;cursor:pointer;color:${artifactFavoriteIds.includes(a.id) ? '#d6ad58' : '#888'}"
+    aria-label="Favorite">
+    ${artifactFavoriteIds.includes(a.id) ? '★' : '☆'}
+  </button>
+</div>
         </div>
       </article>
     `);
