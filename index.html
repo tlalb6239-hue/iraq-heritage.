@@ -1475,7 +1475,17 @@ function openArtifact(id) {
   const item = artifacts.find(a => a.id === id);
   if (item) showDetails(item, "artifact");
 }
+function openGalleryImage(src) {
+  document.getElementById('galleryLargeImage').src = src;
+  document.getElementById('galleryViewer').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
 
+function closeGalleryImage() {
+  document.getElementById('galleryViewer').style.display = 'none';
+  document.getElementById('galleryLargeImage').src = '';
+  document.body.style.overflow = '';
+}
 function closeModal() {
   stopSpeech();
   document.getElementById('modal').style.display = 'none';
