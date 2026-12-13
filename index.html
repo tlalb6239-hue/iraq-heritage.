@@ -1310,7 +1310,9 @@ location:"Location:",
 note:"Introductory content. Consult specialised archaeological sources for detailed verification."
 }
 };
-
+let english = false;
+let current = null;
+let currentType = null;
 let favoriteIds = JSON.parse(
   localStorage.getItem('iraqHeritageFavorites') || '[]'
 );
