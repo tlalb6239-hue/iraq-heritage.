@@ -1315,6 +1315,32 @@ let english = false;
 let current = null;
 let currentType = "site";
 
+let favoriteIds = JSON.parse(
+  localStorage.getItem('iraqHeritageFavorites') || '[]'
+);
+
+let showingFavorites = false;
+
+function toggleFavorite(id) {
+  if (favoriteIds.includes(id)) {
+    favoriteIds = favoriteIds.filter(item => item !== id);
+  } else {
+    favoriteIds.push(id);
+  }
+
+  localStorage.setItem(
+    'iraqHeritageFavorites',
+    JSON.stringify(favoriteIds)
+  );
+
+  renderSites();
+}
+
+function showFavorites() {
+  showingFavorites = !showingFavorites;
+  renderSites();
+}
+
 
 function renderSites() {
   const q = document.getElementById('search').value.trim().toLowerCase();
