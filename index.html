@@ -1334,6 +1334,9 @@ function renderSites() {
           <p>${english ? s.periodEn : s.periodAr}</p>
           <small>${english ? 'Historical landmark' : 'معلم تاريخي'}</small>
           <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+<button class="action" onclick="toggleFavorite(${s.id})">
+  ⭐ ${english ? 'Favorite' : 'أضف للمفضلة'}
+</button>
         </div>
       </article>
     `);
