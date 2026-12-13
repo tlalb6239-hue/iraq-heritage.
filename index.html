@@ -1352,17 +1352,21 @@ function showFavorites() {
   renderSites();
   renderArtifacts();
 }
+  function renderSites() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const t = english ? copy.en : copy.ar;
+
   const siteResults = sites
     .filter(s => {
-  const matchesSearch =
-    [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
-      .join(" ").toLowerCase().includes(q);
+      const matchesSearch =
+        [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
+          .join(" ").toLowerCase().includes(q);
 
-  const matchesFavorites =
-    !showingFavorites || favoriteIds.includes(s.id);
+      const matchesFavorites =
+        !showingFavorites || favoriteIds.includes(s.id);
 
-  return matchesSearch && matchesFavorites;
-})
+      return matchesSearch && matchesFavorites;
+    })
     .map(s => `
       <article class="site">
         <img src="${s.img}" alt="${english ? s.en : s.ar}" loading="lazy"
@@ -1371,51 +1375,25 @@ function showFavorites() {
           <h3>${english ? s.en : s.ar}</h3>
           <p>${english ? s.periodEn : s.periodAr}</p>
           <small>${english ? 'Historical landmark' : 'معلم تاريخي'}</small>
+
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-  <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
-  <button
-    onclick="toggleFavorite(${s.id})"
-    style="background:none;border:none;font-size:25px;cursor:pointer;color:${favoriteIds.includes(s.id) ? '#d6ad58' : '#888'}"
-    aria-label="Favorite">
-    ${favoriteIds.includes(s.id) ? '★' : '☆'}
-  </button>
-</div>
+            <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+
+            <button
+              onclick="toggleFavorite(${s.id})"
+              style="background:none;border:none;font-size:25px;cursor:pointer;color:${favoriteIds.includes(s.id) ? '#d6ad58' : '#888'}"
+              aria-label="Favorite">
+              ${favoriteIds.includes(s.id) ? '★' : '☆'}
+            </button>
+          </div>
         </div>
       </article>
     `);
-
-  const artifactResults = artifacts
-    .filter(a =>
-      [a.ar, a.en, a.periodAr, a.periodEn]
-        .join(" ").toLowerCase().includes(q)
-    )
-    .map(a => `
-      <article class="artifact">
-        <img src="${a.img}" alt="${english ? a.en : a.ar}" loading="lazy"
-          onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=ARTIFACT'">
-        <div class="artifact-content">
-          <h3>${english ? a.en : a.ar}</h3>
-          <p>${english ? a.periodEn : a.periodAr}</p>
-          <small>${english ? 'Archaeological artifact' : 'قطعة أثرية'}</small>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-  <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
-
-  <button
-    onclick="toggleArtifactFavorite(${a.id})"
-    style="background:none;border:none;font-size:25px;cursor:pointer;color:${artifactFavoriteIds.includes(a.id) ? '#d6ad58' : '#888'}"
-    aria-label="Favorite">
-    ${artifactFavoriteIds.includes(a.id) ? '★' : '☆'}
-  </button>
-</div>
-        </div>
-      </article>
-    `);
-const results = siteResults;
-  
 
   document.getElementById('sites').innerHTML =
-    results.join('') || `<p class="empty">${t.empty}</p>`;
+    siteResults.join('') || `<p class="empty">${t.empty}</p>`;
 }
+
 
 
 let activeArtifactCategory = 'all';
