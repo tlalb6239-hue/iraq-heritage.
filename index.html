@@ -1353,8 +1353,8 @@ function renderSites() {
         </div>
       </article>
     `);
-
-  const results = siteResults.concat(artifactResults);
+const results = siteResults;
+  
 
   document.getElementById('sites').innerHTML =
     results.join('') || `<p class="empty">${t.empty}</p>`;
