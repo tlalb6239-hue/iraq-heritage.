@@ -1311,12 +1311,12 @@ note:"Introductory content. Consult specialised archaeological sources for detai
 }
 };
 
-let english = false;
-let current = null;
-let currentType = "site";
-
 let favoriteIds = JSON.parse(
   localStorage.getItem('iraqHeritageFavorites') || '[]'
+);
+
+let artifactFavoriteIds = JSON.parse(
+  localStorage.getItem('iraqHeritageArtifactFavorites') || '[]'
 );
 
 let showingFavorites = false;
@@ -1328,24 +1328,30 @@ function toggleFavorite(id) {
     favoriteIds.push(id);
   }
 
+  localStorage.setItem('iraqHeritageFavorites', JSON.stringify(favoriteIds));
+  renderSites();
+}
+
+function toggleArtifactFavorite(id) {
+  if (artifactFavoriteIds.includes(id)) {
+    artifactFavoriteIds = artifactFavoriteIds.filter(item => item !== id);
+  } else {
+    artifactFavoriteIds.push(id);
+  }
+
   localStorage.setItem(
-    'iraqHeritageFavorites',
-    JSON.stringify(favoriteIds)
+    'iraqHeritageArtifactFavorites',
+    JSON.stringify(artifactFavoriteIds)
   );
 
-  renderSites();
+  renderArtifacts();
 }
 
 function showFavorites() {
   showingFavorites = !showingFavorites;
   renderSites();
+  renderArtifacts();
 }
-
-
-function renderSites() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const t = english ? copy.en : copy.ar;
-
   const siteResults = sites
     .filter(s => {
   const matchesSearch =
