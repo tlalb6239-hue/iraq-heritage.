@@ -1333,10 +1333,15 @@ function renderSites() {
           <h3>${english ? s.en : s.ar}</h3>
           <p>${english ? s.periodEn : s.periodAr}</p>
           <small>${english ? 'Historical landmark' : 'معلم تاريخي'}</small>
-          <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
-<button class="action" onclick="toggleFavorite(${s.id})">
-  ⭐ ${english ? 'Favorite' : 'أضف للمفضلة'}
-</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+  <button class="action" onclick="openSite(${s.id})">${t.explore}</button>
+  <button
+    onclick="toggleFavorite(${s.id})"
+    style="background:none;border:none;font-size:25px;cursor:pointer;color:${favoriteIds.includes(s.id) ? '#d6ad58' : '#888'}"
+    aria-label="Favorite">
+    ${favoriteIds.includes(s.id) ? '★' : '☆'}
+  </button>
+</div>
         </div>
       </article>
     `);
