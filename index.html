@@ -1347,10 +1347,16 @@ function renderSites() {
   const t = english ? copy.en : copy.ar;
 
   const siteResults = sites
-    .filter(s =>
-      [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
-        .join(" ").toLowerCase().includes(q)
-    )
+    .filter(s => {
+  const matchesSearch =
+    [s.ar, s.en, s.periodAr, s.periodEn, s.locationAr, s.locationEn]
+      .join(" ").toLowerCase().includes(q);
+
+  const matchesFavorites =
+    !showingFavorites || favoriteIds.includes(s.id);
+
+  return matchesSearch && matchesFavorites;
+})
     .map(s => `
       <article class="site">
         <img src="${s.img}" alt="${english ? s.en : s.ar}" loading="lazy"
