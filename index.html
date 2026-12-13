@@ -1362,20 +1362,61 @@ const results = siteResults;
     results.join('') || `<p class="empty">${t.empty}</p>`;
 }
 
+
+let activeArtifactCategory = 'all';
+
+function filterArtifacts(category) {
+  activeArtifactCategory = category;
+  renderArtifacts();
+}
+
 function renderArtifacts() {
   const t = english ? copy.en : copy.ar;
 
-  document.getElementById('artifactsGrid').innerHTML = artifacts.map(a => `
-    <article class="artifact">
-      <img src="${a.img}" alt="${english ? a.en : a.ar}" loading="lazy"
-        onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=ARTIFACT'">
-      <div class="artifact-content">
-        <h3>${english ? a.en : a.ar}</h3>
-        <p>${english ? a.periodEn : a.periodAr}</p>
-        <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
-      </div>
-    </article>
-  `).join('');
+  const categories = [
+    { id: 'all', ar: 'الكل', en: 'All' },
+    { id: 'sumerian', ar: 'السومرية', en: 'Sumerian' },
+    { id: 'babylonian', ar: 'البابلية', en: 'Babylonian' },
+    { id: 'mesopotamian', ar: 'حضارات بلاد الرافدين', en: 'Mesopotamian' }
+  ];
+
+  document.getElementById('artifactFilters').innerHTML =
+    categories.map(c => `
+      <button
+        class="action"
+        onclick="filterArtifacts('${c.id}')"
+        style="
+          border-color:${activeArtifactCategory === c.id ? 'var(--gold)' : 'var(--border)'};
+          background:${activeArtifactCategory === c.id ? 'var(--gold)' : 'transparent'};
+          color:${activeArtifactCategory === c.id ? '#171717' : 'var(--gold)'};
+        ">
+        ${english ? c.en : c.ar}
+      </button>
+    `).join('');
+
+  const filteredArtifacts = artifacts.filter(a => {
+    if (activeArtifactCategory === 'all') return true;
+    if (activeArtifactCategory === 'sumerian')
+      return a.periodAr.includes('السومرية');
+    if (activeArtifactCategory === 'babylonian')
+      return a.periodAr.includes('البابلي');
+    if (activeArtifactCategory === 'mesopotamian')
+      return a.periodAr.includes('بلاد الرافدين');
+    return true;
+  });
+
+  document.getElementById('artifactsGrid').innerHTML =
+    filteredArtifacts.map(a => `
+      <article class="artifact">
+        <img src="${a.img}" alt="${english ? a.en : a.ar}" loading="lazy"
+          onerror="this.src='https://placehold.co/800x500/171b21/d6ad58?text=ARTIFACT'">
+        <div class="artifact-content">
+          <h3>${english ? a.en : a.ar}</h3>
+          <p>${english ? a.periodEn : a.periodAr}</p>
+          <button class="action" onclick="openArtifact(${a.id})">${t.explore}</button>
+        </div>
+      </article>
+    `).join('');
 }
 
 function showDetails(item, type) {
