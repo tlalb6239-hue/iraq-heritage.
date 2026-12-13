@@ -1439,17 +1439,18 @@ function renderArtifacts() {
         ${english ? c.en : c.ar}
       </button>
     `).join('');
+const filteredArtifacts = artifacts.filter(a => {
+  const matchesCategory =
+    showingFavorites || activeArtifactCategory === 'all' ||
+    (activeArtifactCategory === 'sumerian' && a.periodAr.includes('السومرية')) ||
+    (activeArtifactCategory === 'babylonian' && a.periodAr.includes('البابلي')) ||
+    (activeArtifactCategory === 'mesopotamian' && a.periodAr.includes('بلاد الرافدين'));
 
-  const filteredArtifacts = artifacts.filter(a => {
-    if (activeArtifactCategory === 'all') return true;
-    if (activeArtifactCategory === 'sumerian')
-      return a.periodAr.includes('السومرية');
-    if (activeArtifactCategory === 'babylonian')
-      return a.periodAr.includes('البابلي');
-    if (activeArtifactCategory === 'mesopotamian')
-      return a.periodAr.includes('بلاد الرافدين');
-    return true;
-  });
+  const matchesFavorites =
+    !showingFavorites || artifactFavoriteIds.includes(a.id);
+
+  return matchesCategory && matchesFavorites;
+}); 
 
   document.getElementById('artifactsGrid').innerHTML =
     filteredArtifacts.map(a => `
