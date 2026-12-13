@@ -1554,7 +1554,7 @@ function toggleLang() {
 document.addEventListener('click', function(e) {
   const img = e.target.closest('img');
 
-  if (!img || img.id === 'galleryLargeImage' || img.closest('#galleryViewer')) {
+  if (!img || img.id === 'galleryLargeImage' || img.closest('#galleryViewer') || img.closest('#heritage-map')) {
     return;
   }
 
