@@ -490,7 +490,30 @@ footer {
 </head>
 
 <body>
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-content">
+    <h1 class="welcome-logo">IRAQ HERITAGE</h1>
+    <div class="welcome-line"></div>
 
+    <h2 class="welcome-ar" id="welcomeArabicTitle">متحف العراق الرقمي</h2>
+
+    <p class="welcome-description" id="welcomeDescription">
+      من أرض الحضارات، إلى ذاكرة العالم.
+    </p>
+
+    <p class="welcome-label" id="welcomeLanguageLabel">اختر لغتك</p>
+
+    <div class="welcome-languages">
+      <button type="button" onclick="setWelcomeLanguage(false)">العربية</button>
+      <button type="button" onclick="setWelcomeLanguage(true)">English</button>
+    </div>
+
+    <button type="button" class="action welcome-enter"
+      id="welcomeEnterButton" onclick="enterMuseum()" disabled>
+      ابدأ الرحلة
+    </button>
+  </div>
+</div>
 <header>
   <div class="logo">IRAQ HERITAGE</div>
   <button class="lang" id="languageButton" onclick="toggleLang()">English / العربية</button>
