@@ -1706,7 +1706,8 @@ function toggleLang() {
   }); 
 document.getElementById('favoritesButton').textContent = t.favorites;
   document.getElementById('search').placeholder = t.search;
-
+document.getElementById('timelineTitle').textContent = t.timelineTitle;
+document.getElementById('timelineDescription').textContent = t.timelineDescription;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t[el.dataset.i18n];
   });
