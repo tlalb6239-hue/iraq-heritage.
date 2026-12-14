@@ -1708,6 +1708,36 @@ function toggleLang() {
     showDetails(current, currentType);
   }
 }
+ let welcomeLanguageSelected = false;
+
+function setWelcomeLanguage(useEnglish) {
+  if (english !== useEnglish) {
+    toggleLang();
+  }
+
+  welcomeLanguageSelected = true;
+
+  document.getElementById('welcomeEnterButton').disabled = false;
+  document.getElementById('welcomeEnterButton').textContent =
+    english ? 'Start Exploring' : 'ابدأ الرحلة';
+
+  document.getElementById('welcomeLanguageLabel').textContent =
+    english ? 'Choose your language' : 'اختر لغتك';
+
+  document.getElementById('welcomeArabicTitle').textContent =
+    english ? 'The Digital Museum of Iraq' : 'متحف العراق الرقمي';
+
+  document.getElementById('welcomeDescription').textContent =
+    english
+      ? 'From the land of civilizations to the memory of the world.'
+      : 'من أرض الحضارات، إلى ذاكرة العالم.';
+}
+
+function enterMuseum() {
+  if (!welcomeLanguageSelected) return;
+
+  document.getElementById('welcomeScreen').style.display = 'none';
+}
 document.addEventListener('click', function(e) {
   const img = e.target.closest('img');
 
