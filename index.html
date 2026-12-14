@@ -387,7 +387,105 @@ footer {
     width: 100%;
   }
 }
+/* صفحة الترحيب */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    linear-gradient(135deg, rgba(10,10,9,.94), rgba(15,14,11,.78)),
+    url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1800&q=90')
+    center/cover;
+}
 
+.welcome-content {
+  width: 100%;
+  max-width: 760px;
+  padding: 55px 25px;
+  border: 1px solid rgba(198,166,107,.5);
+  background: rgba(15,15,13,.72);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  box-shadow: 0 20px 70px #0009;
+}
+
+.welcome-line {
+  width: 90px;
+  height: 2px;
+  background: #c6a66b;
+  margin: 22px auto;
+}
+
+.welcome-logo {
+  color: #e4cfaa;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 58px);
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.welcome-ar {
+  color: #c6a66b;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.welcome-description {
+  color: #ddd6c8;
+  line-height: 2;
+  font-size: 17px;
+  margin: 20px auto 28px;
+}
+
+.welcome-label {
+  color: #e4cfaa;
+  margin-bottom: 16px;
+}
+
+.welcome-languages {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.welcome-languages button {
+  min-width: 145px;
+  padding: 13px 24px;
+  border: 1px solid #c6a66b;
+  border-radius: 6px;
+  background: transparent;
+  color: #e4cfaa;
+  font-size: 16px;
+}
+
+.welcome-languages button:hover {
+  background: #c6a66b;
+  color: #111;
+}
+
+.welcome-enter {
+  margin-top: 25px;
+  min-width: 210px;
+  padding: 14px 28px;
+  font-size: 17px;
+}
+
+@media(max-width:600px) {
+  .welcome-content {
+    padding: 40px 18px;
+  }
+
+  .welcome-description {
+    font-size: 15px;
+  }
+}
 </style>
 </head>
 
