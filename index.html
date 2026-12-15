@@ -2276,9 +2276,10 @@ document.getElementById('timelineDescription').textContent = t.timelineDescripti
     showDetails(current, currentType);
   }
 }
- let welcomeLanguageSelected = false;
 
-function setWelcomeLanguage(useEnglish) {
+let welcomeLanguageSelected = false;
+
+window.setWelcomeLanguage = function(useEnglish) {
   if (english !== useEnglish) {
     toggleLang();
   }
@@ -2299,13 +2300,12 @@ function setWelcomeLanguage(useEnglish) {
     english
       ? 'From the land of civilizations to the memory of the world.'
       : 'من أرض الحضارات، إلى ذاكرة العالم.';
-}
+};
 
-function enterMuseum() {
-  if (!welcomeLanguageSelected) return;
-
+window.enterMuseum = function() {
   document.getElementById('welcomeScreen').style.display = 'none';
-}
+};
+
 document.addEventListener('click', function(e) {
   const img = e.target.closest('img');
 
