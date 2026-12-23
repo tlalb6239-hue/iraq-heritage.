@@ -387,7 +387,8 @@ footer {
     width: 100%;
   }
 }
-/* صفحة الترحيب */
+
+/* صفحة الترحيب السينمائية */
 .welcome-screen {
   position: fixed;
   inset: 0;
@@ -398,40 +399,100 @@ footer {
   justify-content: center;
   text-align: center;
   padding: 25px;
+  overflow: hidden;
+  isolation: isolate;
   background:
-    linear-gradient(135deg, rgba(10,10,9,.94), rgba(15,14,11,.78)),
+    radial-gradient(ellipse at 50% 45%, rgba(150,105,35,.20), transparent 55%),
+    linear-gradient(135deg, rgba(5,7,9,.96), rgba(12,12,10,.82)),
     url('https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1800&q=90')
     center/cover;
 }
 
+/* وهج ذهبي متحرك */
+.welcome-screen::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(214,173,88,.13), transparent 22%),
+    radial-gradient(circle at 70% 60%, rgba(214,173,88,.10), transparent 25%);
+  animation: heritageGlow 12s ease-in-out infinite alternate;
+}
+
+/* خطوط ضوئية هادئة */
+.welcome-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    linear-gradient(rgba(214,173,88,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214,173,88,.12) 1px, transparent 1px);
+  background-size: 75px 75px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+  animation: heritageGrid 30s linear infinite;
+}
+
+@keyframes heritageGlow {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.12); }
+}
+
+@keyframes heritageGrid {
+  from { background-position: 0 0; }
+  to { background-position: 75px 75px; }
+}
+
 .welcome-content {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 760px;
   padding: 55px 25px;
-  border: 1px solid rgba(198,166,107,.5);
-  background: rgba(15,15,13,.72);
-  backdrop-filter: blur(8px);
-  border-radius: 12px;
-  box-shadow: 0 20px 70px #0009;
+  border: 1px solid rgba(214,173,88,.48);
+  background: rgba(10,11,10,.76);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow:
+    0 20px 70px #000b,
+    0 0 45px rgba(214,173,88,.09);
+  animation: welcomeEntrance 1.2s ease both;
+}
+
+@keyframes welcomeEntrance {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .welcome-line {
   width: 90px;
   height: 2px;
-  background: #c6a66b;
+  background: #d6ad58;
   margin: 22px auto;
+  box-shadow: 0 0 15px rgba(214,173,88,.6);
 }
 
 .welcome-logo {
-  color: #e4cfaa;
+  color: #ead5a8;
   font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 7vw, 58px);
   letter-spacing: 4px;
   margin: 0;
+  text-shadow: 0 0 25px rgba(214,173,88,.25);
+  animation: logoGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+  from { text-shadow: 0 0 10px rgba(214,173,88,.15); }
+  to { text-shadow: 0 0 28px rgba(214,173,88,.55); }
 }
 
 .welcome-ar {
-  color: #c6a66b;
+  color: #d6ad58;
   font-size: 24px;
   margin: 12px 0;
 }
@@ -444,7 +505,7 @@ footer {
 }
 
 .welcome-label {
-  color: #e4cfaa;
+  color: #ead5a8;
   margin-bottom: 16px;
 }
 
@@ -458,16 +519,20 @@ footer {
 .welcome-languages button {
   min-width: 145px;
   padding: 13px 24px;
-  border: 1px solid #c6a66b;
+  border: 1px solid #d6ad58;
   border-radius: 6px;
   background: transparent;
-  color: #e4cfaa;
+  color: #ead5a8;
   font-size: 16px;
+  cursor: pointer;
+  transition: .3s ease;
 }
 
 .welcome-languages button:hover {
-  background: #c6a66b;
+  background: #d6ad58;
   color: #111;
+  box-shadow: 0 0 22px rgba(214,173,88,.3);
+  transform: translateY(-2px);
 }
 
 .welcome-enter {
@@ -484,6 +549,19 @@ footer {
 
   .welcome-description {
     font-size: 15px;
+  }
+
+  .welcome-logo {
+    letter-spacing: 2px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .welcome-screen::before,
+  .welcome-screen::after,
+  .welcome-content,
+  .welcome-logo {
+    animation: none !important;
   }
 }
 </style>
