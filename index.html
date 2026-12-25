@@ -688,7 +688,37 @@ footer {
     letter-spacing: 2px;
   }
 }
+/* Sumerian Cuneiform Identity */
 
+.brand-monogram,
+.logo {
+  font-family: 'Noto Sans Cuneiform', serif !important;
+  color: #D6AD58;
+  font-weight: 400;
+  letter-spacing: 5px;
+  direction: ltr;
+  text-align: center;
+  text-shadow: 0 0 15px rgba(214,173,88,.3);
+}
+
+.brand-monogram {
+  font-size: 54px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: 30px;
+}
+
+@media(max-width:600px) {
+  .brand-monogram {
+    font-size: 38px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+}
 </style>
 </head>
 
@@ -697,12 +727,10 @@ footer {
   <div class="welcome-content">
     
 <div class="welcome-emblem">
-  <div class="brand-monogram">IH</div>
-  <div class="brand-name">IRAQ HERITAGE</div>
-  <div class="brand-subtitle">DIGITAL MUSEUM</div>
-  <div class="brand-divider"></div>
+  <div class="brand-monogram" dir="ltr">
+    𒈗 𒌷 𒀭 𒂗
+  </div>
 </div>
-
 
 <p class="welcome-description">
   من أرض الحضارات، إلى ذاكرة العالم.
@@ -722,7 +750,7 @@ footer {
   </div>
 </div>
 <header>
-  <div class="logo">IRAQ HERITAGE</div>
+ <div class="logo" dir="ltr">𒈗 𒌷 𒀭 𒂗</div>
   <button class="lang" id="languageButton" onclick="toggleLang()">English / العربية</button>
 </header>
 
